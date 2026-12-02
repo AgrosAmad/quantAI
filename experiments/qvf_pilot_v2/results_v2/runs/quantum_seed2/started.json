@@ -1,0 +1,27 @@
+{
+ "model": "quantum",
+ "seed": 2,
+ "qubits": 7,
+ "total_parameters": 39032,
+ "circuit_or_head_parameters": 55,
+ "code_values_per_image": 336,
+ "environment": {
+  "python": "3.10.12",
+  "torch": "2.7.1+rocm6.3",
+  "numpy": "2.2.6",
+  "platform": "Linux-5.15.0-177-generic-x86_64-with-glibc2.35",
+  "cuda": null,
+  "gpu": "AMD Instinct MI210",
+  "colab": false,
+  "kaggle": false,
+  "torchvision": "0.22.1+rocm6.3"
+ },
+ "source_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "models.py": "51cede5595d616f42be9f0cb8af3292c14c23053a073649dccaeb128fe712b8a",
+  "protocol.py": "089908963992297782d38b9e332dc6f0eaeda0619031808186ba8580d3c90335",
+  "report.py": "96a8d4b022e4f92c9846c9379a0de2ad412fb9e9373edc848e68568de4c6255a",
+  "run.py": "6c6abf24954dd63614b586dfa6a18aaab4086d838fc4db531c1803efc069ce49",
+  "tests.py": "abec65bd0d6f2f935353468f10ff2c56f5981e716504d19e7d49259a085fe892"
+ }
+}

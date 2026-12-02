@@ -1,0 +1,38 @@
+{
+ "protocol": {
+  "version": "qvf_pilot_v2.0",
+  "dataset": "CIFAR-10, class 5 (dog), official order",
+  "train_images": 1024,
+  "test_images": 32,
+  "image_size": 32,
+  "coordinates": "row, col = linspace(0, 1, 32) (pilot v1 convention, kept unchanged)",
+  "steps": 10000,
+  "batch_images": 16,
+  "pixel_pairs": 32,
+  "lr": 0.001,
+  "code_init_std": 0.01,
+  "code_penalty": 0.0001,
+  "edge_weight": 0.5,
+  "completion_visible_pixels": 256,
+  "completion_steps": 1000,
+  "completion_queries_per_step": 128,
+  "completion_lr": 0.001,
+  "probe_train_images": 64,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "checkpoint_every": 500,
+  "streams": {
+   "init": "model parameters, stream (seed, \"init\"); identical for models that share parameter shapes",
+   "codes": "training codes, stream (seed, \"codes\"); identical across all models (all use 336 values)",
+   "images": "images of step t, stream (seed, \"images\", t); identical across models",
+   "pixels": "pixel pairs of step t, stream (seed, \"pixels\", t); identical across models",
+   "eval_mask": "visible completion pixels, stream (0, \"eval_mask\"); identical across models and seeds",
+   "eval_codes": "completion code init, stream (seed, \"eval_codes\"); identical across models",
+   "eval_queries": "completion queries of step t, stream (seed, \"eval_queries\", t); identical across models"
+  }
+ },
+ "protocol_sha256": "fd38f62c44edea8e31779bcc4c27d320e2f6bf5135baea204abc755dea18f592"
+}
