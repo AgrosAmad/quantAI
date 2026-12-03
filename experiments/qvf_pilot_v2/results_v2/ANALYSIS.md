@@ -31,6 +31,30 @@ Per-image summaries were re-derived from the per-image values and match `REPORT.
 With n = 3 the t-based 95% intervals are wide (entanglement: −0.03 to +0.86 dB); the verdicts rely on
 sign consistency across seeds and across metrics, as stated in the protocol, not on significance.
 
+## Statistics (full tables in `STATS.md` and the `stats_*.csv` files)
+
+Seed level (n = 3 paired seeds; primary):
+
+| Contrast (completion PSNR) | Mean | 95% CI | p (t, df=2) | Holm p | Seeds favouring A |
+|---|---|---|---|---|---|
+| quantum − no_entanglement | +0.415 dB | [−0.03, +0.86] | 0.057 | 0.29 | 3/3 |
+| quantum − classical_twin | +0.266 dB | [−0.48, +1.01] | 0.26 | 1.00 | 2/3 |
+| superposition − dephased | +0.043 dB | [−0.31, +0.40] | 0.65 | 1.00 | 2/3 |
+| superposition − no_interference | +0.010 dB | [−0.14, +0.16] | 0.80 | 1.00 | 2/3 |
+| superposition − quantum | −0.057 dB | [−0.97, +0.86] | 0.81 | 1.00 | 1/3 |
+
+For the entanglement ablation the related metrics agree and are individually clearer at seed level:
+completion edge MSE p = 0.012, completion MSE p = 0.027, training-image PSNR p = 0.018 and training edge MSE
+p = 0.009 (all 3/3 seeds). With three seeds no test can be strong (an exact sign test cannot go below p = 0.25),
+so the verdicts rest on the pre-specified consistency rule.
+
+Image level (same 32 test images in every seed, difference averaged over seeds; secondary): the quantum head beats
+no_entanglement by +0.42 dB [bootstrap 95% CI +0.21, +0.63], Holm p = 0.003, and the classical twin by +0.27 dB
+[+0.13, +0.40], Holm p = 0.003. All superposition contrasts have intervals spanning zero. Image-level tests show
+that an effect is spread across images; they do not replace training replicates. For the classical-twin contrast,
+the image-level result is clear but the seed-level result is not (one seed reverses), so it stays inconclusive
+until more seeds are run.
+
 ## What we learn
 
 1. **Entanglement inside the 7-qubit spatial head matters.** Removing the CRY gates lowers completion
