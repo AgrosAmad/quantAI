@@ -1,0 +1,259 @@
+Student results review and Z9/Z10 artifact handoff
+4 December 2026
+
+Reviewed student branch: eldana/z9-quantum-check
+Reviewed commit: e423eedccaeca0ce458ca4ff9d247713de16653d
+Workstation: mbzx, with two NVIDIA RTX 4090 GPUs.
+
+Training remains paused. The commands below are instructions for a future
+authorized fresh rerun, not jobs that have been launched.
+
+What is verified
+
+Pilot v2 has all 18 individual result JSONs, an aggregate CSV, per-image CSV,
+protocol and source records. I recomputed the aggregate metrics and primary
+paired PSNR contrasts. The CSV and per-image records agree with the result
+JSONs; the per-image MSE-to-PSNR identities and means agree to numerical
+precision. All 18 records carry one consistent set of original source hashes.
+
+I also reran CPU circuit-matrix and pairing/random-stream checks. They passed.
+In particular, the old model-initialization/pixel-sampling coupling has been
+fixed in Pilot v2. I did not rerun training or load trained checkpoints.
+
+The paper benchmark has 127 successful task receipts: 30 collection fits,
+15 single-image tasks, 30 inpainting tasks, 24 OOD tasks, 12 noise tasks,
+12 finite-shot tasks, and four interpolation tasks. This is completion of
+the declared CIFAR workload, not 127 separately trained collection models
+or completion of the high-resolution and 3D studies.
+
+The collection and inpainting logs contain rounded per-seed scores. They
+corroborate the main reported values. The benchmark source files match the
+source hashes in the saved preflight gate record. The documented inpainting
+chunk override must still be considered separately from those file hashes.
+
+IMPORTANT DELIVERY GAP: the Git branch does not currently include the 123
+scientific result JSONs or 166 figures advertised by DELIVERY_README.md.
+The collection/, inpaint/, single/, ood/, noise/, shots/ and interpolate/
+artifact directories are missing under results_cifar/. The reports, receipts,
+logs, finalization record, and delivery checksum list are present.
+
+Please publish those small scientific result files from the delivered ZIP,
+while continuing to keep model weights and datasets separate. A complete
+receipt containing a hash of a result file is not the result file itself.
+Until those files are available, the paper-benchmark review is based on the
+report, rounded logs, code, and execution records, rather than recomputation
+from full-precision measurements or inspection of its reconstruction figures.
+
+What the results establish
+
+1. The ReLU collection fitting result is close to the paper: QVF 29.70 dB
+   versus its reported 29.8 dB. The matched-training MLP reaches 30.04 dB,
+   so the reported QVF-over-MLP gap is not reproduced in this setup. This
+   does not show that the paper is wrong; implementation and optimization
+   details still limit the reproduction claim. The MLP and QVF do not have
+   exactly equal parameter counts.
+
+2. Attention and neighbor superposition improve on QVF+ReLU in this 50-image
+   collection experiment: 32.37 and 32.72 dB versus 29.70 dB. A 336-value
+   global-code QVF control remains near 29.70 dB. This is useful evidence
+   that the gain is not explained solely by giving a global QVF 336 values.
+   It does not fully isolate storage, parameters, initialization, and locality.
+
+3. The sine baseline must be treated carefully. Our implementation obtains
+   37.49 dB on training-image fitting. This is QVF with our SIREN-style
+   implementation (frequency factor 30 and its initialization), not a verified
+   reproduction of the authors' released sine implementation. qvf_fast.py
+   explicitly documents that the released implementation covered ReLU and
+   the sine version is our interpretation. The paper's Table 3 reports
+   32.2 dB for Gaussian QVF+Sin, not 37.49 dB.
+
+   The result is a strong baseline that must be retained. We should compare
+   MLP+Sin and consistently specified sine versions of the proposed models
+   before claiming that our architecture is better than QVF generally.
+
+4. Fitting and generalization rank the models differently. For new test
+   images with randomly scattered half-visible pixels, the report gives:
+     QVF+ReLU: 18.11 dB; QVF+sine: 15.96 dB;
+     attention: 22.60 dB; neighbor superposition: 20.71 dB.
+   With the entire right half hidden instead, QVF+ReLU scores 11.69 dB,
+   attention 10.20 dB, and neighbor superposition 9.64 dB.
+
+   Therefore, the spatial models help in the scattered-observation setting
+   but do not dominate large-hole completion. Local interpolation and
+   completing a wholly unseen region are different tasks. A shared global
+   code, coupling between local codes, or a learned generative prior is a
+   sensible next ablation. None is established as a solution by these runs.
+   On training-image right-half completion, the classical MLP also exceeds
+   QVF; large-hole robustness is not uniquely a quantum effect.
+
+5. The safe statement is that the entangling gate block helps this architecture.
+   Removing CRY gates costs about 1.52 dB in collection fitting and 0.415 dB
+   in Pilot v2 completion. It removes interactions and changes the function
+   class, so this is not an isolated demonstration of quantum advantage.
+
+   Pilot v2's paired completion differences across seeds are:
+     quantum - no_entanglement: +0.295, +0.328, +0.623 dB.
+   The mean is +0.415 dB; the seed-level 95% t interval is [-0.033, +0.863].
+   Three consistent signs are encouraging, but are not by themselves a
+   statistical significance criterion. Image-level evidence does not create
+   additional independent training seeds.
+
+6. No clear interference benefit is established. Pilot v2 coherent minus
+   dephased completion is +0.043 dB, with 95% t interval [-0.310, +0.396].
+   The paper collection gap is only about +0.11 dB. Dephasing the address
+   register retains the quantum content circuit, so it is a control for
+   interference between branches, not a fully classical replacement.
+
+   Likewise, 'classical head ties the circuit' should mean no robust
+   separation established, not proven equivalence. Pilot v2's mean quantum
+   minus classical gap is +0.266 dB with a wide interval [-0.479, +1.011].
+   The current attention model still needs its own classical-head control.
+
+7. QVF is more robust than these proposed models under the reported additive
+   trainable-angle perturbation test. This is a particular noise model, not
+   a general hardware-robustness result. The finite-shot study is separate,
+   uses shots per pixel query, and retains stronger scores for attention and
+   superposition at the reported budgets. Gate counts, state preparation,
+   circuit calls, and total shots still need to accompany feasibility claims.
+
+8. No isolated quantum advantage on OOD completion has been demonstrated.
+   This is not proof that such an advantage is impossible. The current
+   evidence concerns selected CIFAR classes and limited trained instances.
+
+Protocol qualifications
+
+The three dephased paper-benchmark inpainting runs changed the backward
+chunk budget from 2,048 to 16,384 image-pixel rows. The code accumulates
+appropriately weighted squared-error gradients and applies the code penalty
+once per step, so this leaves the mathematical objective unchanged. It can
+change floating-point accumulation and the optimization trajectory. The
+reported short comparison does not establish final-score equivalence.
+Carry the deviation note with that table. It does not apply to the completed
+Pilot v2 controls or the collection-fitting controls.
+
+The paper benchmark has another pairing limitation: code initialization and
+image shuffling share one generator. Moving from 64 to 336 code entries
+changes the subsequent batch order. Comparisons among the 336-entry models
+share that order, as do QVF-64 and MLP-64, but the two code-size families do
+not. Use separate generators in the next protocol, as Pilot v2 now does.
+
+The high-resolution Z8 and student paper benchmarks are different protocols:
+4,744 versus 50 training images, different budgets/objectives, and different
+completion masks. Their findings can agree qualitatively; their PSNR values
+must not be combined as one matched experiment.
+
+What this means for A and B
+
+These new results extend Z's representation and mechanism evidence. They do
+not complete A's encoder/diffusion integration or B's quantum denoiser.
+The immediate priorities are the missing reproducibility files, activation
+and attention-head controls, and a deliberate choice of the target task.
+Then choose the decoder, train its image-to-code encoder, and establish a
+classical latent diffusion baseline before introducing B's quantum denoiser.
+
+Where the original data and results are
+
+Everything requested is already present on mbzx at the original absolute
+paths. No copying onto this workstation is necessary. A separate clone or
+another machine will need access to these paths, a mount/copy, or appropriate
+symlinks; Git cloning alone does not provide these ignored heavy artifacts.
+
+Prepared datasets (all arrays and manifests verified against Z8's hashes):
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/data/cifar_dogs_z8/prepared_32
+    train.npy, development.npy, test.npy, manifest.json; about 0.015 GiB.
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/data/stanford_dogs_maurice/prepared_256
+    train.npy, development.npy, test.npy, manifest.json; about 0.931 GiB.
+
+Complete local result roots, including checkpoints and evaluation artifacts:
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/results/20261110_z6_hires
+    Z6; complete; about 81.15 GiB.
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/results/20261111_z7_coherent
+    Z7; complete; about 37.47 GiB.
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/results/20261112_z8_complete_methods
+    Z8; complete; about 2.95 GiB. Its records reuse Z6/Z7 paths, so copying
+    this folder alone does not supply all parent checkpoints and audits.
+
+Original paused extensions, to preserve:
+
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/results/20261113_z9_scale_attention
+  /home/agroz/Documents/Projects/Research/quantAI/experiments/qvf_project_z/results/20261113_z10_qvf256
+
+Z9 retains two completed full runs and two interrupted runs with step-10,000
+disk checkpoints. Z10 has no completed full training runs. Old worker PIDs
+are historical. The original queue scripts are fresh-only and are not a
+checkpoint-recovery command for the paused Z9 directory.
+
+Fresh rerun recipe, after explicit authorization to train
+
+The following recreates all 18 Z9 runs and all six Z10 runs in NEW folders.
+It does not recover the two interrupted runs or reuse the two completed Z9
+runs. A recovery workflow would need separate work and verification.
+
+I checked the protocol-creation sequence on CPU in temporary directories:
+18 and six runs were created, source checks passed, and Z10 correctly pointed
+to the fresh Z9 parent. No training was executed. These commands assume the
+original data/result roots above are accessible and frozen sources unchanged.
+
+From the existing repository root, define unique output folders:
+
+  cd /home/agroz/Documents/Projects/Research/quantAI
+  export QVF_PY=/home/agroz/anaconda3/envs/quantai/bin/python
+  export QVF_Z9_OUT="$PWD/experiments/qvf_project_z/results/20261204_z9_fresh"
+  export QVF_Z10_OUT="$PWD/experiments/qvf_project_z/results/20261204_z10_fresh"
+
+Create fresh protocols. The process-local PARENT assignments below explicitly
+select the dependency; they do not edit the frozen Python source files.
+
+CUDA_VISIBLE_DEVICES='' "$QVF_PY" - <<'PY'
+import os
+from pathlib import Path
+from experiments.qvf_project_z import combination_study as z9
+from experiments.qvf_project_z import code_budget_study as z10
+
+repo = Path.cwd()
+out9 = Path(os.environ['QVF_Z9_OUT'])
+out10 = Path(os.environ['QVF_Z10_OUT'])
+if out9.exists() or out10.exists():
+    raise SystemExit('Choose new output folders; do not overwrite prior work.')
+z9.PARENT = repo / 'experiments/qvf_project_z/results/20261112_z8_complete_methods'
+m9 = z9.create_protocol(out9)
+z10.PARENT = out9
+m10 = z10.create_protocol(out10)
+assert len(m9['fresh_runs']) == 18
+assert len(m10['fresh_runs']) == 6
+assert Path(m10['wait_for_study']) == out9.resolve()
+print('Fresh protocols prepared. Training has not started.')
+PY
+
+Run Z9 on the designated GPU, when authorized and available:
+
+  CUDA_VISIBLE_DEVICES=0 OPENBLAS_NUM_THREADS=1 "$QVF_PY" -m experiments.qvf_project_z.combination_run --root "$QVF_Z9_OUT" --workers 2
+
+After Z9 finishes successfully, including verification and quantum audits:
+
+  CUDA_VISIBLE_DEVICES=0 OPENBLAS_NUM_THREADS=1 "$QVF_PY" -m experiments.qvf_project_z.code_budget_run --root "$QVF_Z10_OUT" --workers 2
+
+The Z10 queue also checks that its recorded Z9 parent completed. Do not point
+a new Z10 run at the original paused Z9 directory and expect it to proceed.
+These foreground queues can run inside an existing persistent terminal session.
+Do not use GPU 1. Keep the pinned environment unchanged for the frozen studies.
+
+References for this review
+
+  Student: experiments/qvf_pilot_v2/results_v2/REPORT.md and STATS.md
+  Student: experiments/qvf_paper_benchmark/results_cifar/REPORT.md
+  Student: experiments/qvf_paper_benchmark/results_cifar/NOTE-dephased-inpainting.md
+  Student: experiments/qvf_paper_benchmark/results_cifar/DELIVERY_README.md
+  Local: experiments/qvf_repro/qvf_fast.py (sine implementation qualification)
+  Local: experiments/qvf_repro/HANDOFF_CODEX.md (pause/recovery constraints)
+  Paper Table 3: https://arxiv.org/html/2508.10900v2#S5.T3
+
+Local review copies, numerical checks, and artifact inventory are under:
+  experiments/qvf_project_z/results/20261204_student_review_e423eed/
+This local review directory is ignored by Git; the student source branch and
+the original frozen experiments remain unchanged.

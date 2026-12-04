@@ -1,6 +1,13 @@
 Instructions for your great student: the QVF research roadmap
 Updated: 27 November 2026
 
+4 December 2026 update: Pilot v2 is now complete, and the CIFAR paper-benchmark
+workload has completed execution records. Read student_results_review_20261204.txt
+for the reviewed findings, missing GitHub result artifacts, verified local data
+paths, and fresh Z9/Z10 rerun instructions. The text below remains the dated
+November roadmap; its pilot-completion status has been superseded. Training on
+this workstation remains paused.
+
 Hi Eldana! This is the shared picture of what we are trying to build, what
 already works, and which experiments should come next.
 
