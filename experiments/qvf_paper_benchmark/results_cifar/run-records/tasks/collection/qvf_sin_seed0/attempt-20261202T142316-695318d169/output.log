@@ -1,0 +1,13 @@
+qvf_sin {'shared_parameters': 48950, 'trainable_circuit_parameters': 150, 'code_values_per_image': 64}
+  epoch     0  loss 0.343495  lr 1.00e-03  (1s)
+  epoch   500  loss 0.002403  lr 6.56e-04  (48s)
+  epoch  1000  loss 0.001002  lr 3.14e-04  (95s)
+  epoch  1500  loss 0.000461  lr 1.50e-04  (142s)
+  epoch  2000  loss 0.000280  lr 7.98e-05  (189s)
+  epoch  2500  loss 0.000256  lr 4.71e-05  (236s)
+  epoch  3000  loss 0.000238  lr 3.09e-05  (283s)
+  epoch  3500  loss 0.000230  lr 2.03e-05  (330s)
+  epoch  4000  loss 0.000227  lr 1.48e-05  (377s)
+  epoch  4500  loss 0.000217  lr 1.08e-05  (424s)
+  epoch  4999  loss 0.000213  lr 8.73e-06  (470s)
+qvf_sin seed 0: PSNR 37.49 dB

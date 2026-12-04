@@ -1,0 +1,6 @@
+RUN inpaint/attention5q_seed2
+training_images random_half: hidden-pixel PSNR 24.60
+training_images right_half: hidden-pixel PSNR 11.52
+new_test_images random_half: hidden-pixel PSNR 22.73
+new_test_images right_half: hidden-pixel PSNR 10.13
+TASK COMPLETE inpaint/attention5q_seed2 elapsed=82.17s train_seconds=None

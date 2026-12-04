@@ -1,0 +1,6 @@
+RUN inpaint/spatial_twin_seed0
+training_images random_half: hidden-pixel PSNR 21.78
+training_images right_half: hidden-pixel PSNR 11.09
+new_test_images random_half: hidden-pixel PSNR 20.74
+new_test_images right_half: hidden-pixel PSNR 9.85
+TASK COMPLETE inpaint/spatial_twin_seed0 elapsed=75.93s train_seconds=None

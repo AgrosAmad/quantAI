@@ -1,0 +1,9 @@
+INDEPENDENT SCHEDULING 7 ood 9 ood/spatial_seed1
+RUN ood/spatial_seed1
+dog: hidden-pixel PSNR 20.05
+cat: hidden-pixel PSNR 20.37
+horse: hidden-pixel PSNR 19.18
+deer: hidden-pixel PSNR 20.88
+automobile: hidden-pixel PSNR 18.25
+ship: hidden-pixel PSNR 19.97
+TASK COMPLETE ood/spatial_seed1 elapsed=371.18s train_seconds=None

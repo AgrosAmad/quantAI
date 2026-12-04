@@ -1,0 +1,13 @@
+INDEPENDENT SCHEDULING 20 single 12 single/attention5q_seed2
+RUN single/attention5q_seed2
+  image 0: 59.21 dB
+  image 1: 53.70 dB
+  image 2: 56.42 dB
+  image 3: 56.00 dB
+  image 4: 55.96 dB
+  image 5: 53.29 dB
+  image 6: 56.30 dB
+  image 7: 57.83 dB
+  image 8: 59.05 dB
+  image 9: 56.62 dB
+TASK COMPLETE single/attention5q_seed2 elapsed=923.92s train_seconds=None

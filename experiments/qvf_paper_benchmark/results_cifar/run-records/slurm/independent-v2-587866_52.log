@@ -1,0 +1,4 @@
+INDEPENDENT SCHEDULING 52 interpolate 1 interpolate/spatial_seed0
+RUN interpolate/spatial_seed0
+saved [research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/results/interpolate/spatial_seed0.png
+TASK COMPLETE interpolate/spatial_seed0 elapsed=18.65s train_seconds=None

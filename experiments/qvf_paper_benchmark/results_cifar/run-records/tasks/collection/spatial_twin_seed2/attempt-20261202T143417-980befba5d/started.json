@@ -1,0 +1,29 @@
+{
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "collection",
+    "--model",
+    "spatial_twin",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "index": 26,
+  "runtime": {
+    "slurm_array_job_id": "584063",
+    "slurm_array_task_id": "26",
+    "slurm_job_id": "584128",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "collection",
+  "started_unix": 1796222057.6231284,
+  "task": "collection/spatial_twin_seed2"
+}

@@ -1,0 +1,6 @@
+INDEPENDENT SCHEDULING 56 noise_shots 5 shots/attention5q_seed0
+RUN shots/attention5q_seed0
+100 shots: 18.33 dB (exact 32.54)
+1000 shots: 26.96 dB (exact 32.54)
+10000 shots: 31.51 dB (exact 32.54)
+TASK COMPLETE shots/attention5q_seed0 elapsed=19.49s train_seconds=None

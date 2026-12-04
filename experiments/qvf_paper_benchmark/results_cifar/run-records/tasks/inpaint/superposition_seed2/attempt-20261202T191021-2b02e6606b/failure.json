@@ -1,0 +1,33 @@
+{
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "inpaint",
+    "--model",
+    "superposition",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 1517.6683313455433,
+  "error": "experiment exited with status -9; see [research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/inpaint/superposition_seed2/attempt-20261202T191021-2b02e6606b/output.log",
+  "finished_unix": 1796240139.4830906,
+  "index": 23,
+  "runtime": {
+    "slurm_array_job_id": "584064",
+    "slurm_array_task_id": "23",
+    "slurm_job_id": "585155",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "inpaint",
+  "started_unix": 1796238621.8147604,
+  "task": "inpaint/superposition_seed2",
+  "traceback": "Traceback (most recent call last):\n  File \"[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py\", line 410, in run\n    fail(f\"experiment exited with status {code}; see {attempt / 'output.log'}\")\n  File \"[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py\", line 94, in fail\n    raise RuntimeError(msg)\nRuntimeError: experiment exited with status -9; see [research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/inpaint/superposition_seed2/attempt-20261202T191021-2b02e6606b/output.log\n"
+}

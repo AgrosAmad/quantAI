@@ -1,0 +1,27 @@
+superposition: fast vs explicit 256x256 simulation                 max diff 1.5e-16         OK
+superposition_dephased: fast vs explicit 256x256 simulation        max diff 1.0e-17         OK
+coherent and dephased models start from identical parameters                                OK
+no mixing: coherent == dephased                                    8.9e-16                  OK
+with mixing: coherent != dephased (interference present)           3.7e-01                  OK
+qvf wrapper == audited QVFImage                                    0.0e+00                  OK
+qvf probabilities/read-out == forward (used for shots)             0.0e+00                  OK
+spatial and spatial_no_entanglement start from identical parameters                          OK
+no-entanglement block == full block with CRY angles set to 0                                OK
+no-entanglement model output differs from the entangled one        2.0e+00                  OK
+3D spatial circuit: fast vs explicit                               3.3e-16                  OK
+signed distance (torch path) on a cube                             1.1e-16                  OK
+qvf: shape, finite, gradient reaches codes                                                  OK
+qvf_sin: shape, finite, gradient reaches codes                                              OK
+mlp: shape, finite, gradient reaches codes                                                  OK
+qvf_code336: shape, finite, gradient reaches codes                                          OK
+spatial: shape, finite, gradient reaches codes                                              OK
+attention5q: shape, finite, gradient reaches codes                                          OK
+spatial_twin: shape, finite, gradient reaches codes                                         OK
+spatial_no_entanglement: shape, finite, gradient reaches codes                              OK
+superposition: shape, finite, gradient reaches codes                                        OK
+superposition_dephased: shape, finite, gradient reaches codes                               OK
+qvf_sdf: shape, finite, gradient reaches codes                                              OK
+mlp_sdf: shape, finite, gradient reaches codes                                              OK
+spatial_sdf: shape, finite, gradient reaches codes                                          OK
+
+ALL TESTS PASSED

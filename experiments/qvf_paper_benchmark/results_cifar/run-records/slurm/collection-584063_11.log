@@ -1,0 +1,15 @@
+RUN collection/attention5q_seed1
+attention5q {'shared_parameters': 43881, 'trainable_circuit_parameters': 45, 'code_values_per_image': 336}
+  epoch     0  loss 0.344249  lr 1.00e-03  (1s)
+  epoch   500  loss 0.003184  lr 1.00e-03  (53s)
+  epoch  1000  loss 0.002159  lr 8.10e-04  (103s)
+  epoch  1500  loss 0.001602  lr 6.56e-04  (153s)
+  epoch  2000  loss 0.001320  lr 4.30e-04  (205s)
+  epoch  2500  loss 0.001184  lr 3.49e-04  (258s)
+  epoch  3000  loss 0.001091  lr 2.82e-04  (310s)
+  epoch  3500  loss 0.001023  lr 2.29e-04  (361s)
+  epoch  4000  loss 0.000971  lr 1.85e-04  (412s)
+  epoch  4500  loss 0.000932  lr 1.35e-04  (464s)
+  epoch  4999  loss 0.000899  lr 1.09e-04  (515s)
+attention5q seed 1: PSNR 31.83 dB
+TASK COMPLETE collection/attention5q_seed1 elapsed=535.19s train_seconds=514.5395687455311

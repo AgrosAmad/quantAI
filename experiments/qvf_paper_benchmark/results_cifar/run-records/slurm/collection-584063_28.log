@@ -1,0 +1,15 @@
+RUN collection/qvf_sin_seed2
+qvf_sin {'shared_parameters': 48950, 'trainable_circuit_parameters': 150, 'code_values_per_image': 64}
+  epoch     0  loss 0.260847  lr 1.00e-03  (1s)
+  epoch   500  loss 0.003513  lr 7.29e-04  (49s)
+  epoch  1000  loss 0.000965  lr 3.87e-04  (96s)
+  epoch  1500  loss 0.000513  lr 1.85e-04  (144s)
+  epoch  2000  loss 0.000588  lr 9.85e-05  (191s)
+  epoch  2500  loss 0.000257  lr 5.81e-05  (239s)
+  epoch  3000  loss 0.000253  lr 3.09e-05  (288s)
+  epoch  3500  loss 0.000227  lr 2.03e-05  (335s)
+  epoch  4000  loss 0.000220  lr 1.48e-05  (382s)
+  epoch  4500  loss 0.000215  lr 9.70e-06  (430s)
+  epoch  4999  loss 0.000211  lr 7.86e-06  (477s)
+qvf_sin seed 2: PSNR 37.56 dB
+TASK COMPLETE collection/qvf_sin_seed2 elapsed=496.57s train_seconds=477.42151431553066

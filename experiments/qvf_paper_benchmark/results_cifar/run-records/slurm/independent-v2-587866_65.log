@@ -1,0 +1,6 @@
+INDEPENDENT SCHEDULING 65 noise_shots 17 shots/qvf_seed2
+RUN shots/qvf_seed2
+100 shots: 18.03 dB (exact 29.93)
+1000 shots: 25.99 dB (exact 29.93)
+10000 shots: 29.35 dB (exact 29.93)
+TASK COMPLETE shots/qvf_seed2 elapsed=19.46s train_seconds=None

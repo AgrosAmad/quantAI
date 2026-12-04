@@ -1,0 +1,7 @@
+INDEPENDENT SCHEDULING 41 noise_shots 22 noise/superposition_seed2
+RUN noise/superposition_seed2
+sigma 0.0: 32.59 dB
+sigma 0.01: 24.28 dB
+sigma 0.05: 14.37 dB
+sigma 0.1: 10.08 dB
+TASK COMPLETE noise/superposition_seed2 elapsed=30.05s train_seconds=None

@@ -1,0 +1,6 @@
+INDEPENDENT SCHEDULING 44 noise_shots 23 shots/superposition_seed2
+RUN shots/superposition_seed2
+100 shots: 18.95 dB (exact 32.37)
+1000 shots: 27.38 dB (exact 32.37)
+10000 shots: 31.50 dB (exact 32.37)
+TASK COMPLETE shots/superposition_seed2 elapsed=19.65s train_seconds=None

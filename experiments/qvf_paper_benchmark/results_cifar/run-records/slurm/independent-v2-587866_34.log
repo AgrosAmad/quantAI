@@ -1,0 +1,9 @@
+INDEPENDENT SCHEDULING 34 ood 12 ood/mlp_seed1
+RUN ood/mlp_seed1
+dog: hidden-pixel PSNR 17.74
+cat: hidden-pixel PSNR 18.25
+horse: hidden-pixel PSNR 17.56
+deer: hidden-pixel PSNR 19.33
+automobile: hidden-pixel PSNR 16.65
+ship: hidden-pixel PSNR 18.36
+TASK COMPLETE ood/mlp_seed1 elapsed=34.31s train_seconds=None

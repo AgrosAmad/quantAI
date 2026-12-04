@@ -1,0 +1,16 @@
+RUN inpaint/superposition_dephased_seed2
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py", line 544, in <module>
+    main()
+  File "[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py", line 536, in main
+    run(state, args.stage, args.index)
+  File "[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py", line 410, in run
+    fail(f"experiment exited with status {code}; see {attempt / 'output.log'}")
+  File "[research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/camd/queue.py", line 94, in fail
+    raise RuntimeError(msg)
+RuntimeError: experiment exited with status -9; see [research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/inpaint/superposition_dephased_seed2/attempt-20261202T191122-ff14770a63/output.log
+[2026-12-02T19:34:22.972] error: Detected 1 oom_kill event in StepId=585162.batch. Some of the step tasks have been OOM Killed.

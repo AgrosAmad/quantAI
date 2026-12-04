@@ -1,0 +1,15 @@
+RUN collection/qvf_seed1
+qvf {'shared_parameters': 48950, 'trainable_circuit_parameters': 150, 'code_values_per_image': 64}
+  epoch     0  loss 0.599895  lr 1.00e-03  (1s)
+  epoch   500  loss 0.004988  lr 9.00e-04  (48s)
+  epoch  1000  loss 0.003314  lr 5.90e-04  (95s)
+  epoch  1500  loss 0.003030  lr 4.30e-04  (141s)
+  epoch  2000  loss 0.002186  lr 2.82e-04  (188s)
+  epoch  2500  loss 0.001760  lr 2.29e-04  (235s)
+  epoch  3000  loss 0.001645  lr 1.67e-04  (282s)
+  epoch  3500  loss 0.001519  lr 1.22e-04  (328s)
+  epoch  4000  loss 0.001465  lr 9.85e-05  (375s)
+  epoch  4500  loss 0.001380  lr 8.86e-05  (422s)
+  epoch  4999  loss 0.001323  lr 7.98e-05  (468s)
+qvf seed 1: PSNR 29.26 dB
+TASK COMPLETE collection/qvf_seed1 elapsed=486.67s train_seconds=468.0539284069091

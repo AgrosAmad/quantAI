@@ -1,0 +1,13 @@
+INDEPENDENT SCHEDULING 36 single 4 single/mlp_seed0
+RUN single/mlp_seed0
+  image 0: 61.83 dB
+  image 1: 53.45 dB
+  image 2: 56.96 dB
+  image 3: 56.64 dB
+  image 4: 56.81 dB
+  image 5: 52.96 dB
+  image 6: 56.11 dB
+  image 7: 57.82 dB
+  image 8: 59.11 dB
+  image 9: 55.76 dB
+TASK COMPLETE single/mlp_seed0 elapsed=108.42s train_seconds=None

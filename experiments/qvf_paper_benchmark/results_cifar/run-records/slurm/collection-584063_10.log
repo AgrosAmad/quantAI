@@ -1,0 +1,15 @@
+RUN collection/spatial_seed1
+spatial {'shared_parameters': 39032, 'trainable_circuit_parameters': 55, 'code_values_per_image': 336}
+  epoch     0  loss 0.169700  lr 1.00e-03  (1s)
+  epoch   500  loss 0.005537  lr 1.00e-03  (144s)
+  epoch  1000  loss 0.004762  lr 1.00e-03  (289s)
+  epoch  1500  loss 0.002255  lr 6.56e-04  (433s)
+  epoch  2000  loss 0.001897  lr 4.30e-04  (577s)
+  epoch  2500  loss 0.001785  lr 3.14e-04  (725s)
+  epoch  3000  loss 0.001547  lr 2.29e-04  (873s)
+  epoch  3500  loss 0.001442  lr 1.85e-04  (1022s)
+  epoch  4000  loss 0.001368  lr 1.50e-04  (1171s)
+  epoch  4500  loss 0.001300  lr 1.09e-04  (1316s)
+  epoch  4999  loss 0.001247  lr 9.85e-05  (1466s)
+spatial seed 1: PSNR 29.74 dB
+TASK COMPLETE collection/spatial_seed1 elapsed=1486.13s train_seconds=1465.5547430012375

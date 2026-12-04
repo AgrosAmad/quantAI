@@ -1,0 +1,13 @@
+superposition_dephased {'shared_parameters': 41626, 'trainable_circuit_parameters': 69, 'code_values_per_image': 336}
+  epoch     0  loss 0.104609  lr 1.00e-03  (4s)
+  epoch   500  loss 0.002904  lr 1.00e-03  (1630s)
+  epoch  1000  loss 0.001537  lr 8.10e-04  (3265s)
+  epoch  1500  loss 0.001146  lr 5.90e-04  (4908s)
+  epoch  2000  loss 0.000967  lr 3.87e-04  (6534s)
+  epoch  2500  loss 0.000875  lr 3.14e-04  (8155s)
+  epoch  3000  loss 0.000796  lr 2.06e-04  (9775s)
+  epoch  3500  loss 0.000759  lr 1.35e-04  (11397s)
+  epoch  4000  loss 0.000717  lr 1.09e-04  (13017s)
+  epoch  4500  loss 0.000691  lr 8.86e-05  (14638s)
+  epoch  4999  loss 0.000702  lr 7.18e-05  (16256s)
+superposition_dephased seed 1: PSNR 32.70 dB

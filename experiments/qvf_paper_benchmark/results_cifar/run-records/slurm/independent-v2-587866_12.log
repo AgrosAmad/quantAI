@@ -1,0 +1,9 @@
+INDEPENDENT SCHEDULING 12 ood 6 ood/spatial_no_entanglement_seed0
+RUN ood/spatial_no_entanglement_seed0
+dog: hidden-pixel PSNR 19.36
+cat: hidden-pixel PSNR 19.62
+horse: hidden-pixel PSNR 18.65
+deer: hidden-pixel PSNR 20.45
+automobile: hidden-pixel PSNR 17.81
+ship: hidden-pixel PSNR 19.61
+TASK COMPLETE ood/spatial_no_entanglement_seed0 elapsed=312.21s train_seconds=None

@@ -1,0 +1,15 @@
+RUN collection/spatial_no_entanglement_seed0
+spatial_no_entanglement {'shared_parameters': 39032, 'trainable_circuit_parameters': 55, 'code_values_per_image': 336}
+  epoch     0  loss 0.381967  lr 1.00e-03  (1s)
+  epoch   500  loss 0.007375  lr 1.00e-03  (100s)
+  epoch  1000  loss 0.003576  lr 8.10e-04  (198s)
+  epoch  1500  loss 0.002908  lr 5.90e-04  (295s)
+  epoch  2000  loss 0.002508  lr 4.78e-04  (393s)
+  epoch  2500  loss 0.002214  lr 2.82e-04  (491s)
+  epoch  3000  loss 0.002061  lr 2.06e-04  (589s)
+  epoch  3500  loss 0.001960  lr 1.67e-04  (686s)
+  epoch  4000  loss 0.001887  lr 1.35e-04  (783s)
+  epoch  4500  loss 0.001820  lr 9.85e-05  (880s)
+  epoch  4999  loss 0.001767  lr 9.85e-05  (976s)
+spatial_no_entanglement seed 0: PSNR 28.07 dB
+TASK COMPLETE collection/spatial_no_entanglement_seed0 elapsed=1003.97s train_seconds=976.1955770952627

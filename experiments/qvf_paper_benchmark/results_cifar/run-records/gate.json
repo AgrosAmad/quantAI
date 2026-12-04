@@ -1,0 +1,97 @@
+{
+  "benchmark_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common.py": "5fee00039050236de9fa14189c009605480a2c5f2185e484cffa68362c171e99",
+    "geometry.py": "b94619b2133e5e3c6814d504b5d3bfa75724526f530cccdabb4581b6ddfe376f",
+    "image_study.py": "7ee3172d14d008ab75c03292e6e4fc788cd132f0018b8bf8da1b2bf5c4300fb3",
+    "models.py": "abb479a20a0441c450bfe513af9b487204889d73c6a585d05daa9c88d48cdd86",
+    "report.py": "9a3ba43d0117ac8adca7b59dde161d74f8e414cb2837e1d362955acfb9076b74",
+    "sdf_study.py": "ce32a8658048776534eb9207997173e8eef47e2e5aef26c3719d8641d520f91c",
+    "superposition.py": "7534a1d8bd494b098bb82eb59d1e522421a2b8ae3d834b3d7b57477e64a2b1d0",
+    "tests.py": "648cfd81a9e96dd96e803305f093176fbd0491960b5e52bdfa43a513409149b4",
+    "verify_circuits_numpy.py": "beab55a36beacb7ccde240e5db3a74c11f9883111843785919435fee324d316e",
+    "verify_geometry_numpy.py": "daf35cd78bb80a2e6a3876f2744441a58b28b20e8c4a1f711e1da063b29192ff"
+  },
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "dataset": {
+    "files": {
+      "batches.meta": {
+        "md5": "5ff9c542aee3614f3951f8cda6e48888",
+        "mtime_ns": 1238474755000000000,
+        "sha256": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb",
+        "size": 158
+      },
+      "data_batch_1": {
+        "md5": "c99cafc152244af753f735de768cd75f",
+        "mtime_ns": 1238473970000000000,
+        "sha256": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+        "size": 31035704
+      },
+      "data_batch_2": {
+        "md5": "d4bba439e000b95fd0a9bffe97cbabec",
+        "mtime_ns": 1238473963000000000,
+        "sha256": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+        "size": 31035320
+      },
+      "data_batch_3": {
+        "md5": "54ebc095f3ab1f0389bbae665268c751",
+        "mtime_ns": 1238473960000000000,
+        "sha256": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+        "size": 31035999
+      },
+      "data_batch_4": {
+        "md5": "634d18415352ddfa80567beed471001a",
+        "mtime_ns": 1238473973000000000,
+        "sha256": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+        "size": 31035696
+      },
+      "data_batch_5": {
+        "md5": "482c414d41f54cd18b22e5b47cb7c3cb",
+        "mtime_ns": 1238473967000000000,
+        "sha256": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+        "size": 31035623
+      },
+      "test_batch": {
+        "md5": "40351d587109b95175f43aff81a1287e",
+        "mtime_ns": 1238473957000000000,
+        "sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+        "size": 31035526
+      }
+    },
+    "folder": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/data/cifar-10-batches-py",
+    "root": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/data"
+  },
+  "logs": {
+    "circuit": {
+      "marker": "ALL CIRCUIT CHECKS PASSED",
+      "original": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/logs/verify-circuits.log",
+      "saved": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/precheck/circuit.log",
+      "sha256": "4cc30198901a16c4a3c54901b4e946f8284902b474bd070caa7d0d337d9e8f8f"
+    },
+    "geometry": {
+      "marker": "ALL GEOMETRY CHECKS PASSED",
+      "original": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/logs/verify-geometry.log",
+      "saved": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/precheck/geometry.log",
+      "sha256": "133d467b11634a390572a91e5d3310d5b92cc5332a6d13e7b2e21f5d4d0bd9a6"
+    },
+    "smoke": {
+      "marker": "SMOKE RUN COMPLETE",
+      "original": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/logs/smoke.log",
+      "saved": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/precheck/smoke.log",
+      "sha256": "83de7500481c35ad141a68f410a357841c96e3087e4223a1b52761ad0a3a1111"
+    },
+    "tests": {
+      "marker": "ALL TESTS PASSED",
+      "original": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/logs/tests.log",
+      "saved": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/precheck/tests.log",
+      "sha256": "bc30dabecfb7b6dc85d20bf86c8cee7ff30f48c0f1504fc495ef6961231fccde"
+    }
+  },
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.10.12",
+    "torch": "2.7.1",
+    "torchvision": "0.22.1"
+  },
+  "sealed_unix": 1796220601.9575295
+}

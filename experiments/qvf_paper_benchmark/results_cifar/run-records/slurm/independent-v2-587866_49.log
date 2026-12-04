@@ -1,0 +1,6 @@
+INDEPENDENT SCHEDULING 49 noise_shots 3 shots/spatial_seed0
+RUN shots/spatial_seed0
+100 shots: 17.54 dB (exact 29.81)
+1000 shots: 25.62 dB (exact 29.81)
+10000 shots: 29.15 dB (exact 29.81)
+TASK COMPLETE shots/spatial_seed0 elapsed=28.75s train_seconds=None

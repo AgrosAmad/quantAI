@@ -1,0 +1,9 @@
+INDEPENDENT SCHEDULING 17 ood 18 ood/attention5q_seed2
+RUN ood/attention5q_seed2
+dog: hidden-pixel PSNR 22.67
+cat: hidden-pixel PSNR 22.77
+horse: hidden-pixel PSNR 21.70
+deer: hidden-pixel PSNR 23.35
+automobile: hidden-pixel PSNR 20.15
+ship: hidden-pixel PSNR 22.51
+TASK COMPLETE ood/attention5q_seed2 elapsed=119.68s train_seconds=None

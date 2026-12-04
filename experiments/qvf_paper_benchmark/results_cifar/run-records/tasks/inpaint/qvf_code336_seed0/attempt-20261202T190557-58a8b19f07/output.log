@@ -1,0 +1,4 @@
+training_images random_half: hidden-pixel PSNR 26.67
+training_images right_half: hidden-pixel PSNR 19.00
+new_test_images random_half: hidden-pixel PSNR 19.32
+new_test_images right_half: hidden-pixel PSNR 11.41

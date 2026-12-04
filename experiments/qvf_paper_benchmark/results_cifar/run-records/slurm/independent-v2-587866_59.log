@@ -1,0 +1,4 @@
+INDEPENDENT SCHEDULING 59 interpolate 2 interpolate/attention5q_seed0
+RUN interpolate/attention5q_seed0
+saved [research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/results/interpolate/attention5q_seed0.png
+TASK COMPLETE interpolate/attention5q_seed0 elapsed=19.07s train_seconds=None

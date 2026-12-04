@@ -1,0 +1,15 @@
+RUN collection/qvf_code336_seed0
+qvf_code336 {'shared_parameters': 83766, 'trainable_circuit_parameters': 150, 'code_values_per_image': 336}
+  epoch     0  loss 0.782562  lr 1.00e-03  (1s)
+  epoch   500  loss 0.005546  lr 1.00e-03  (50s)
+  epoch  1000  loss 0.003099  lr 5.90e-04  (99s)
+  epoch  1500  loss 0.002665  lr 3.87e-04  (149s)
+  epoch  2000  loss 0.001977  lr 2.54e-04  (198s)
+  epoch  2500  loss 0.001782  lr 2.06e-04  (247s)
+  epoch  3000  loss 0.001710  lr 1.50e-04  (297s)
+  epoch  3500  loss 0.001518  lr 1.09e-04  (346s)
+  epoch  4000  loss 0.001440  lr 7.98e-05  (395s)
+  epoch  4500  loss 0.001364  lr 7.18e-05  (444s)
+  epoch  4999  loss 0.001335  lr 6.46e-05  (493s)
+qvf_code336 seed 0: PSNR 29.27 dB
+TASK COMPLETE collection/qvf_code336_seed0 elapsed=521.60s train_seconds=493.4776682369411

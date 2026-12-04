@@ -1,0 +1,41 @@
+{
+  "artifacts_sha256": {
+    "inpaint/mlp_seed2.json": "df4f3fffa79f4c53bde61780ceb14ec9ae2d3ff675071e599316b19e6ab2aea8",
+    "inpaint/mlp_seed2_new_test_images_random_half.png": "c92c82b437ea359d32d27ca0a33c80aa2ed8cad7435817cc934e47e546bebb30",
+    "inpaint/mlp_seed2_new_test_images_right_half.png": "b832e74151f5871d8127d9aef97d07a6a918175451798bf523e7c6764c5db7a0",
+    "inpaint/mlp_seed2_training_images_random_half.png": "99a7d7a67edaa4edc4ad160dcdd896babeead2fcfaf45b15f16a4224b3f18ff5",
+    "inpaint/mlp_seed2_training_images_right_half.png": "9f693d3655d8de814f9296da233a742fc0fa640787d22fda795bb6c81427b98a"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/inpaint/mlp_seed2/attempt-20261202T191052-3c4b04887f",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "inpaint",
+    "--model",
+    "mlp",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 28.487918830942363,
+  "exit_code": 0,
+  "finished_unix": 1796238681.1092765,
+  "index": 24,
+  "runtime": {
+    "slurm_array_job_id": "584064",
+    "slurm_array_task_id": "24",
+    "slurm_job_id": "585157",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "inpaint",
+  "started_unix": 1796238652.62136,
+  "task": "inpaint/mlp_seed2",
+  "train_seconds": null
+}

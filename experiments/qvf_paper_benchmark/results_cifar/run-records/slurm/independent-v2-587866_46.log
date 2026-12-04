@@ -1,0 +1,7 @@
+INDEPENDENT SCHEDULING 46 noise_shots 2 noise/spatial_seed0
+RUN noise/spatial_seed0
+sigma 0.0: 29.86 dB
+sigma 0.01: 24.10 dB
+sigma 0.05: 10.34 dB
+sigma 0.1: 7.08 dB
+TASK COMPLETE noise/spatial_seed0 elapsed=19.82s train_seconds=None

@@ -1,0 +1,13 @@
+INDEPENDENT SCHEDULING 9 single 1 single/spatial_seed0
+RUN single/spatial_seed0
+  image 0: 43.44 dB
+  image 1: 54.15 dB
+  image 2: 52.54 dB
+  image 3: 56.47 dB
+  image 4: 52.47 dB
+  image 5: 50.96 dB
+  image 6: 49.50 dB
+  image 7: 52.30 dB
+  image 8: 41.10 dB
+  image 9: 53.31 dB
+TASK COMPLETE single/spatial_seed0 elapsed=2523.88s train_seconds=None

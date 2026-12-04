@@ -1,0 +1,4 @@
+INDEPENDENT SCHEDULING 45 interpolate 3 interpolate/superposition_seed0
+RUN interpolate/superposition_seed0
+saved [research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/results/interpolate/superposition_seed0.png
+TASK COMPLETE interpolate/superposition_seed0 elapsed=18.86s train_seconds=None

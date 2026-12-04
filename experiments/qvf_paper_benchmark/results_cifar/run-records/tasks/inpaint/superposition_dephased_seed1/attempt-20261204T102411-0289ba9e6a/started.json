@@ -1,0 +1,42 @@
+{
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "inpaint",
+    "--model",
+    "superposition_dephased",
+    "--seed",
+    "1"
+  ],
+  "command_actual": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/dephased-retry-prep/dephased_rows_entry.py",
+    "inpaint",
+    "--model",
+    "superposition_dephased",
+    "--seed",
+    "1"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "deviation": "max_rows for superposition_dephased raised from 2048 to 16384 (execution-only gradient chunking; user-approved after host OOM at 128G)",
+  "deviation_doc": "DEVIATION-dephased-inpaint-chunking.md",
+  "index": 18,
+  "max_rows_override": 16384,
+  "runtime": {
+    "slurm_array_job_id": "594119",
+    "slurm_array_task_id": "18",
+    "slurm_job_id": "594121",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "inpaint",
+  "started_unix": 1796379851.8018024,
+  "task": "inpaint/superposition_dephased_seed1"
+}

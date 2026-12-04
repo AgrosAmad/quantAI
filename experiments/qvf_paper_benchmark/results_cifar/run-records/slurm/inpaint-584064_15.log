@@ -1,0 +1,6 @@
+RUN inpaint/qvf_code336_seed1
+training_images random_half: hidden-pixel PSNR 28.56
+training_images right_half: hidden-pixel PSNR 23.28
+new_test_images random_half: hidden-pixel PSNR 19.31
+new_test_images right_half: hidden-pixel PSNR 10.85
+TASK COMPLETE inpaint/qvf_code336_seed1 elapsed=68.85s train_seconds=None

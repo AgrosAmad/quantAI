@@ -1,0 +1,39 @@
+{
+  "artifacts_sha256": {
+    "collection/superposition_dephased_seed0.json": "612282a71c45a1b025b296f28aa04778b019b7d6853c1aa0c4aed8e9f1fe6d2d",
+    "collection/superposition_dephased_seed0.png": "b935090f481c27bf0c200f96955b7201809915b45bdf09d7b647dd89096c54a0",
+    "collection/superposition_dephased_seed0.pt": "b28ec395970fcccfaf14a90e0a85747a73f9769dbd242bb75f833617618162ec"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/collection/superposition_dephased_seed0/attempt-20261202T142255-a0d75a0f1a",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "collection",
+    "--model",
+    "superposition_dephased",
+    "--seed",
+    "0"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 16367.753849492408,
+  "exit_code": 0,
+  "finished_unix": 1796237743.208156,
+  "index": 7,
+  "runtime": {
+    "slurm_array_job_id": "584063",
+    "slurm_array_task_id": "7",
+    "slurm_job_id": "584079",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "collection",
+  "started_unix": 1796221375.4543066,
+  "task": "collection/superposition_dephased_seed0",
+  "train_seconds": 16347.24081592448
+}

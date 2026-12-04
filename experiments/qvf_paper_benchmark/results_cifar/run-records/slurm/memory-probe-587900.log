@@ -1,0 +1,20 @@
+{"step": 1, "rss_mib": 1974.1328125, "peak_rss_mib": 2048.6171875, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 1.7072206605225801}
+{"step": 8, "rss_mib": 2196.10546875, "peak_rss_mib": 2196.10546875, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 9.603416959755123}
+{"step": 16, "rss_mib": 2235.94140625, "peak_rss_mib": 2235.94140625, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 18.63815239444375}
+{"step": 24, "rss_mib": 2237.2734375, "peak_rss_mib": 2237.2734375, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 27.65807939413935}
+{"step": 32, "rss_mib": 2237.80078125, "peak_rss_mib": 2237.80078125, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 36.68831398151815}
+{"step": 40, "rss_mib": 2237.8046875, "peak_rss_mib": 2237.8046875, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 45.70499975979328}
+{"step": 48, "rss_mib": 2239.47265625, "peak_rss_mib": 2239.47265625, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 54.727810385636985}
+{"step": 56, "rss_mib": 2240.22265625, "peak_rss_mib": 2240.22265625, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 63.74298010580242}
+{"step": 64, "rss_mib": 2240.4140625, "peak_rss_mib": 2240.4140625, "allocated_mib": 1.03271484375, "reserved_mib": 1744.0, "elapsed": 72.78969295974821}
+MEMORY PROBE COMPLETE
+{"step": 1, "rss_mib": 2083.90625, "peak_rss_mib": 2083.90625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 2.2572720693424344}
+{"step": 8, "rss_mib": 2971.8828125, "peak_rss_mib": 2971.8828125, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 13.725860314443707}
+{"step": 16, "rss_mib": 3128.11328125, "peak_rss_mib": 3128.11328125, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 26.59712189529091}
+{"step": 24, "rss_mib": 3133.75390625, "peak_rss_mib": 3133.75390625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 39.99791700299829}
+{"step": 32, "rss_mib": 3134.78515625, "peak_rss_mib": 3134.78515625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 53.071700025349855}
+{"step": 40, "rss_mib": 3135.44921875, "peak_rss_mib": 3135.44921875, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 66.15960896201432}
+{"step": 48, "rss_mib": 3136.140625, "peak_rss_mib": 3136.140625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 79.52458200417459}
+{"step": 56, "rss_mib": 3136.7890625, "peak_rss_mib": 3136.7890625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 93.09556117840111}
+{"step": 64, "rss_mib": 3136.7890625, "peak_rss_mib": 3136.7890625, "allocated_mib": 1.02685546875, "reserved_mib": 548.0, "elapsed": 106.64716981071979}
+MEMORY PROBE COMPLETE

@@ -1,0 +1,54 @@
+{
+  "artifacts_sha256": {
+    "inpaint/superposition_dephased_seed2.json": "a90a6ba1be1403a8d07f28e12f6084864c06e7dae087272b7a2ea34eb3f8ab32",
+    "inpaint/superposition_dephased_seed2_new_test_images_random_half.png": "dea12c72e500cc684101d10326518b3bc2fa313155d833bcc5f97e4c157bd73d",
+    "inpaint/superposition_dephased_seed2_new_test_images_right_half.png": "1c72b4360ea60e6e39aa1572b11c110b5f91f9677401952aa31f3f3969ffef16",
+    "inpaint/superposition_dephased_seed2_training_images_random_half.png": "2f545544a15bc6d622313b017fd293914939aab1888a59bcef5ccb1357b58ded",
+    "inpaint/superposition_dephased_seed2_training_images_right_half.png": "6c574b4c999812961177dc7e50bc76fcbb5fd719ced8adce09291f90a4fb21d5"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/inpaint/superposition_dephased_seed2/attempt-20261204T102411-b865f45542",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "inpaint",
+    "--model",
+    "superposition_dephased",
+    "--seed",
+    "2"
+  ],
+  "command_actual": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/dephased-retry-prep/dephased_rows_entry.py",
+    "inpaint",
+    "--model",
+    "superposition_dephased",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "deviation": "max_rows for superposition_dephased raised from 2048 to 16384 (execution-only gradient chunking; user-approved after host OOM at 128G)",
+  "deviation_doc": "DEVIATION-dephased-inpaint-chunking.md",
+  "elapsed_seconds": 8498.87286233157,
+  "exit_code": 0,
+  "finished_unix": 1796388350.6750863,
+  "index": 28,
+  "max_rows_override": 16384,
+  "runtime": {
+    "slurm_array_job_id": "594119",
+    "slurm_array_task_id": "28",
+    "slurm_job_id": "594119",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "inpaint",
+  "started_unix": 1796379851.8022242,
+  "task": "inpaint/superposition_dephased_seed2",
+  "train_seconds": null
+}

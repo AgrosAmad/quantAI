@@ -1,0 +1,7 @@
+INDEPENDENT SCHEDULING 53 noise_shots 4 noise/attention5q_seed0
+RUN noise/attention5q_seed0
+sigma 0.0: 32.72 dB
+sigma 0.01: 27.17 dB
+sigma 0.05: 11.64 dB
+sigma 0.1: 10.51 dB
+TASK COMPLETE noise/attention5q_seed0 elapsed=19.99s train_seconds=None

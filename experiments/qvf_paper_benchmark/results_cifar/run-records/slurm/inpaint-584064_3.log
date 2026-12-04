@@ -1,0 +1,6 @@
+RUN inpaint/superposition_seed0
+training_images random_half: hidden-pixel PSNR 25.98
+training_images right_half: hidden-pixel PSNR 12.24
+new_test_images random_half: hidden-pixel PSNR 20.69
+new_test_images right_half: hidden-pixel PSNR 9.89
+TASK COMPLETE inpaint/superposition_seed0 elapsed=25858.66s train_seconds=None

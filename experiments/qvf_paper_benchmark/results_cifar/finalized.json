@@ -1,0 +1,13 @@
+{
+  "archive": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/cifar-paper-delivery.tar.gz",
+  "archive_sha256": "50f35340fe3059d0fae0e76c8fba25d8e1acdfad1ba8eaf2998366650ef7ccd9",
+  "commands": 127,
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "files": 290,
+  "finished_unix": 1796390609.358631,
+  "logs_archive": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/cifar-paper-logs.tar.gz",
+  "logs_sha256": "d0d2ba946173678f77c473bc6f11f08c56116e5ea1c4ca301979663fb2fb4ab3",
+  "real_json": 123,
+  "real_png": 166,
+  "retained_checkpoints": 30
+}

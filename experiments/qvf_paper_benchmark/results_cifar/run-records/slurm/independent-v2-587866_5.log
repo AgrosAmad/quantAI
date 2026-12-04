@@ -1,0 +1,13 @@
+INDEPENDENT SCHEDULING 5 single 13 single/superposition_seed2
+RUN single/superposition_seed2
+  image 0: 57.83 dB
+  image 1: 55.29 dB
+  image 2: 61.97 dB
+  image 3: 58.92 dB
+  image 4: 53.39 dB
+  image 5: 55.83 dB
+  image 6: 56.27 dB
+  image 7: 58.54 dB
+  image 8: 59.40 dB
+  image 9: 60.19 dB
+TASK COMPLETE single/superposition_seed2 elapsed=2788.33s train_seconds=None

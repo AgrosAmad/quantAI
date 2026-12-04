@@ -1,0 +1,29 @@
+{
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "single",
+    "--model",
+    "superposition",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "index": 13,
+  "runtime": {
+    "slurm_array_job_id": "587866",
+    "slurm_array_task_id": "5",
+    "slurm_job_id": "587872",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "single",
+  "started_unix": 1796291698.6900027,
+  "task": "single/superposition_seed2"
+}

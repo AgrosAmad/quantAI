@@ -1,0 +1,6 @@
+RUN inpaint/qvf_seed2
+training_images random_half: hidden-pixel PSNR 28.42
+training_images right_half: hidden-pixel PSNR 25.16
+new_test_images random_half: hidden-pixel PSNR 18.13
+new_test_images right_half: hidden-pixel PSNR 12.10
+TASK COMPLETE inpaint/qvf_seed2 elapsed=69.10s train_seconds=None

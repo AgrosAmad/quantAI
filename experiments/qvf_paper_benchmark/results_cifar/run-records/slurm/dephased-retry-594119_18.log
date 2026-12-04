@@ -1,0 +1,8 @@
+DEPHASED RETRY 18 inpaint/superposition_dephased_seed1
+RUN inpaint/superposition_dephased_seed1
+DEPHASED ROWS OVERRIDE 16384
+training_images random_half: hidden-pixel PSNR 27.19
+training_images right_half: hidden-pixel PSNR 12.71
+new_test_images random_half: hidden-pixel PSNR 20.73
+new_test_images right_half: hidden-pixel PSNR 9.49
+TASK COMPLETE inpaint/superposition_dephased_seed1 elapsed=8465.92s train_seconds=None

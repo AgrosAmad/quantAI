@@ -1,0 +1,6 @@
+RUN inpaint/spatial_no_entanglement_seed2
+training_images random_half: hidden-pixel PSNR 25.44
+training_images right_half: hidden-pixel PSNR 13.10
+new_test_images random_half: hidden-pixel PSNR 19.78
+new_test_images right_half: hidden-pixel PSNR 9.78
+TASK COMPLETE inpaint/spatial_no_entanglement_seed2 elapsed=245.24s train_seconds=None

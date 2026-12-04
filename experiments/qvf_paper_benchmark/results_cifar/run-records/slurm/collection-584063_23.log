@@ -1,0 +1,15 @@
+RUN collection/mlp_seed2
+mlp {'shared_parameters': 45059, 'trainable_circuit_parameters': 0, 'code_values_per_image': 64}
+  epoch     0  loss 0.197534  lr 1.00e-03  (1s)
+  epoch   500  loss 0.004259  lr 8.10e-04  (5s)
+  epoch  1000  loss 0.002641  lr 5.90e-04  (9s)
+  epoch  1500  loss 0.002243  lr 4.30e-04  (13s)
+  epoch  2000  loss 0.001736  lr 2.82e-04  (18s)
+  epoch  2500  loss 0.001543  lr 2.06e-04  (22s)
+  epoch  3000  loss 0.001420  lr 1.67e-04  (27s)
+  epoch  3500  loss 0.001333  lr 1.35e-04  (31s)
+  epoch  4000  loss 0.001257  lr 1.22e-04  (36s)
+  epoch  4500  loss 0.001197  lr 9.85e-05  (40s)
+  epoch  4999  loss 0.001149  lr 7.18e-05  (44s)
+mlp seed 2: PSNR 29.91 dB
+TASK COMPLETE collection/mlp_seed2 elapsed=63.31s train_seconds=44.41048993356526

@@ -1,0 +1,39 @@
+{
+  "artifacts_sha256": {
+    "collection/spatial_no_entanglement_seed2.json": "cb50848f1ba8a3a238685d69d7c5925a396bfa4b54c0e5e42f32b66d03b4a47e",
+    "collection/spatial_no_entanglement_seed2.png": "046e407dfcee2390619422979f8bf89d5f1346ba86f6974a0897a3fb64a805c3",
+    "collection/spatial_no_entanglement_seed2.pt": "54957b8cc3b0b616f8c2ad94ed2dfea458aad6cc474b8abd30dd130a22c9d5a9"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/collection/spatial_no_entanglement_seed2/attempt-20261202T143328-54449c8ddf",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "collection",
+    "--model",
+    "spatial_no_entanglement",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 948.1696420675144,
+  "exit_code": 0,
+  "finished_unix": 1796222956.2004128,
+  "index": 25,
+  "runtime": {
+    "slurm_array_job_id": "584063",
+    "slurm_array_task_id": "25",
+    "slurm_job_id": "584125",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "collection",
+  "started_unix": 1796222008.0307717,
+  "task": "collection/spatial_no_entanglement_seed2",
+  "train_seconds": 919.6234740912914
+}

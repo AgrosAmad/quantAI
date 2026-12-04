@@ -1,0 +1,5 @@
+DEPHASED ROWS OVERRIDE 16384
+training_images random_half: hidden-pixel PSNR 25.35
+training_images right_half: hidden-pixel PSNR 12.04
+new_test_images random_half: hidden-pixel PSNR 20.84
+new_test_images right_half: hidden-pixel PSNR 9.86

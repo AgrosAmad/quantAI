@@ -1,0 +1,37 @@
+{
+  "artifacts_sha256": {
+    "single/superposition_seed0.json": "b5e8ba724b757ae281958af079e9ea3e9214158185e95db010f68f5093b485f0"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/single/superposition_seed0/attempt-20261203T095458-b1df3c187a",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "single",
+    "--model",
+    "superposition",
+    "--seed",
+    "0"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 2681.5180353587493,
+  "exit_code": 0,
+  "finished_unix": 1796294380.2080712,
+  "index": 3,
+  "runtime": {
+    "slurm_array_job_id": "587866",
+    "slurm_array_task_id": "3",
+    "slurm_job_id": "587870",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "single",
+  "started_unix": 1796291698.6900373,
+  "task": "single/superposition_seed0",
+  "train_seconds": null
+}

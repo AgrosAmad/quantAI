@@ -1,0 +1,7 @@
+INDEPENDENT SCHEDULING 60 noise_shots 0 noise/qvf_seed0
+RUN noise/qvf_seed0
+sigma 0.0: 29.87 dB
+sigma 0.01: 27.27 dB
+sigma 0.05: 14.68 dB
+sigma 0.1: 12.34 dB
+TASK COMPLETE noise/qvf_seed0 elapsed=19.99s train_seconds=None

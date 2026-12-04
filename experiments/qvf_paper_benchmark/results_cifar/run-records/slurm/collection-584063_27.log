@@ -1,0 +1,15 @@
+RUN collection/superposition_dephased_seed2
+superposition_dephased {'shared_parameters': 41626, 'trainable_circuit_parameters': 69, 'code_values_per_image': 336}
+  epoch     0  loss 0.290058  lr 1.00e-03  (4s)
+  epoch   500  loss 0.004265  lr 1.00e-03  (1632s)
+  epoch  1000  loss 0.002206  lr 9.00e-04  (3262s)
+  epoch  1500  loss 0.001314  lr 5.31e-04  (4888s)
+  epoch  2000  loss 0.001081  lr 3.49e-04  (6514s)
+  epoch  2500  loss 0.000914  lr 2.54e-04  (8140s)
+  epoch  3000  loss 0.000840  lr 1.85e-04  (9765s)
+  epoch  3500  loss 0.000786  lr 1.35e-04  (11391s)
+  epoch  4000  loss 0.000746  lr 1.22e-04  (13017s)
+  epoch  4500  loss 0.000723  lr 1.09e-04  (14644s)
+  epoch  4999  loss 0.000723  lr 9.85e-05  (16267s)
+superposition_dephased seed 2: PSNR 32.59 dB
+TASK COMPLETE collection/superposition_dephased_seed2 elapsed=16286.53s train_seconds=16267.236904612742

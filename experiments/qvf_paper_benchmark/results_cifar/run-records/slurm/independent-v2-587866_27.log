@@ -1,0 +1,13 @@
+INDEPENDENT SCHEDULING 27 single 0 single/qvf_seed0
+RUN single/qvf_seed0
+  image 0: 58.87 dB
+  image 1: 52.88 dB
+  image 2: 57.88 dB
+  image 3: 56.39 dB
+  image 4: 54.94 dB
+  image 5: 53.71 dB
+  image 6: 55.57 dB
+  image 7: 55.24 dB
+  image 8: 58.12 dB
+  image 9: 56.76 dB
+TASK COMPLETE single/qvf_seed0 elapsed=982.37s train_seconds=None

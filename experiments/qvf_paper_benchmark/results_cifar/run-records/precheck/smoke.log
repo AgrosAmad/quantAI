@@ -1,0 +1,191 @@
+superposition: fast vs explicit 256x256 simulation                 max diff 1.5e-16         OK
+superposition_dephased: fast vs explicit 256x256 simulation        max diff 1.0e-17         OK
+coherent and dephased models start from identical parameters                                OK
+no mixing: coherent == dephased                                    8.9e-16                  OK
+with mixing: coherent != dephased (interference present)           3.7e-01                  OK
+qvf wrapper == audited QVFImage                                    0.0e+00                  OK
+qvf probabilities/read-out == forward (used for shots)             0.0e+00                  OK
+spatial and spatial_no_entanglement start from identical parameters                          OK
+no-entanglement block == full block with CRY angles set to 0                                OK
+no-entanglement model output differs from the entangled one        2.0e+00                  OK
+3D spatial circuit: fast vs explicit                               3.3e-16                  OK
+signed distance (torch path) on a cube                             1.1e-16                  OK
+qvf: shape, finite, gradient reaches codes                                                  OK
+qvf_sin: shape, finite, gradient reaches codes                                              OK
+mlp: shape, finite, gradient reaches codes                                                  OK
+qvf_code336: shape, finite, gradient reaches codes                                          OK
+spatial: shape, finite, gradient reaches codes                                              OK
+attention5q: shape, finite, gradient reaches codes                                          OK
+spatial_twin: shape, finite, gradient reaches codes                                         OK
+spatial_no_entanglement: shape, finite, gradient reaches codes                              OK
+superposition: shape, finite, gradient reaches codes                                        OK
+superposition_dephased: shape, finite, gradient reaches codes                               OK
+qvf_sdf: shape, finite, gradient reaches codes                                              OK
+mlp_sdf: shape, finite, gradient reaches codes                                              OK
+spatial_sdf: shape, finite, gradient reaches codes                                          OK
+
+ALL TESTS PASSED
+qvf {'shared_parameters': 48950, 'trainable_circuit_parameters': 150, 'code_values_per_image': 64}
+  epoch     0  loss 0.653011  lr 1.00e-03  (5s)
+  epoch     1  loss 0.606319  lr 1.00e-03  (5s)
+  epoch     2  loss 0.562368  lr 1.00e-03  (5s)
+qvf seed 0: PSNR 2.84 dB
+training_images random_half: hidden-pixel PSNR 2.82
+training_images right_half: hidden-pixel PSNR 2.86
+qvf_sin {'shared_parameters': 48950, 'trainable_circuit_parameters': 150, 'code_values_per_image': 64}
+  epoch     0  loss 0.541393  lr 1.00e-03  (5s)
+  epoch     1  loss 0.493833  lr 1.00e-03  (5s)
+  epoch     2  loss 0.456272  lr 1.00e-03  (5s)
+qvf_sin seed 0: PSNR 3.59 dB
+training_images random_half: hidden-pixel PSNR 3.65
+training_images right_half: hidden-pixel PSNR 3.69
+mlp {'shared_parameters': 45059, 'trainable_circuit_parameters': 0, 'code_values_per_image': 64}
+  epoch     0  loss 0.376129  lr 1.00e-03  (5s)
+  epoch     1  loss 0.346191  lr 1.00e-03  (5s)
+  epoch     2  loss 0.320124  lr 1.00e-03  (5s)
+mlp seed 0: PSNR 5.28 dB
+training_images random_half: hidden-pixel PSNR 5.27
+training_images right_half: hidden-pixel PSNR 5.30
+qvf_code336 {'shared_parameters': 83766, 'trainable_circuit_parameters': 150, 'code_values_per_image': 336}
+  epoch     0  loss 1.023742  lr 1.00e-03  (5s)
+  epoch     1  loss 0.967612  lr 1.00e-03  (5s)
+  epoch     2  loss 0.913438  lr 1.00e-03  (5s)
+qvf_code336 seed 0: PSNR 0.65 dB
+training_images random_half: hidden-pixel PSNR 0.64
+training_images right_half: hidden-pixel PSNR 0.67
+spatial {'shared_parameters': 39032, 'trainable_circuit_parameters': 55, 'code_values_per_image': 336}
+  epoch     0  loss 0.829985  lr 1.00e-03  (6s)
+  epoch     1  loss 0.801003  lr 1.00e-03  (6s)
+  epoch     2  loss 0.777613  lr 1.00e-03  (6s)
+spatial seed 0: PSNR 1.29 dB
+training_images random_half: hidden-pixel PSNR 1.30
+training_images right_half: hidden-pixel PSNR 1.29
+attention5q {'shared_parameters': 43881, 'trainable_circuit_parameters': 45, 'code_values_per_image': 336}
+  epoch     0  loss 0.620060  lr 1.00e-03  (5s)
+  epoch     1  loss 0.567421  lr 1.00e-03  (6s)
+  epoch     2  loss 0.517237  lr 1.00e-03  (6s)
+attention5q seed 0: PSNR 3.29 dB
+training_images random_half: hidden-pixel PSNR 3.27
+training_images right_half: hidden-pixel PSNR 3.29
+spatial_twin {'shared_parameters': 39484, 'trainable_circuit_parameters': 0, 'code_values_per_image': 336}
+  epoch     0  loss 0.368642  lr 1.00e-03  (6s)
+  epoch     1  loss 0.365768  lr 1.00e-03  (6s)
+  epoch     2  loss 0.362820  lr 1.00e-03  (6s)
+spatial_twin seed 0: PSNR 4.44 dB
+training_images random_half: hidden-pixel PSNR 4.40
+training_images right_half: hidden-pixel PSNR 4.44
+spatial_no_entanglement {'shared_parameters': 39032, 'trainable_circuit_parameters': 55, 'code_values_per_image': 336}
+  epoch     0  loss 0.675637  lr 1.00e-03  (6s)
+  epoch     1  loss 0.478838  lr 1.00e-03  (6s)
+  epoch     2  loss 0.418438  lr 1.00e-03  (6s)
+spatial_no_entanglement seed 0: PSNR 3.58 dB
+training_images random_half: hidden-pixel PSNR 3.60
+training_images right_half: hidden-pixel PSNR 3.56
+superposition {'shared_parameters': 41626, 'trainable_circuit_parameters': 69, 'code_values_per_image': 336}
+  epoch     0  loss 0.791680  lr 1.00e-03  (6s)
+  epoch     1  loss 0.736063  lr 1.00e-03  (7s)
+  epoch     2  loss 0.550118  lr 1.00e-03  (7s)
+superposition seed 0: PSNR 4.22 dB
+training_images random_half: hidden-pixel PSNR 4.24
+training_images right_half: hidden-pixel PSNR 4.40
+superposition_dephased {'shared_parameters': 41626, 'trainable_circuit_parameters': 69, 'code_values_per_image': 336}
+  epoch     0  loss 0.791864  lr 1.00e-03  (25s)
+  epoch     1  loss 0.736300  lr 1.00e-03  (45s)
+  epoch     2  loss 0.550962  lr 1.00e-03  (64s)
+superposition_dephased seed 0: PSNR 4.21 dB
+training_images random_half: hidden-pixel PSNR 4.23
+training_images right_half: hidden-pixel PSNR 4.39
+  image 0: 1.36 dB
+  image 1: 1.29 dB
+dog: hidden-pixel PSNR 3.42
+cat: hidden-pixel PSNR 3.33
+saved [research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/results/smoke/interpolate/spatial_seed0.png
+sigma 0.0: 2.84 dB
+sigma 0.01: 2.94 dB
+sigma 0.05: 4.44 dB
+sigma 0.1: 0.45 dB
+100 shots: 2.72 dB (exact 2.84)
+1000 shots: 2.83 dB (exact 2.84)
+10000 shots: 2.84 dB (exact 2.84)
+sigma 0.0: 1.29 dB
+sigma 0.01: 1.05 dB
+sigma 0.05: 2.94 dB
+sigma 0.1: 2.65 dB
+100 shots: 1.22 dB (exact 1.29)
+1000 shots: 1.29 dB (exact 1.29)
+10000 shots: 1.29 dB (exact 1.29)
+sigma 0.0: 3.29 dB
+sigma 0.01: 3.43 dB
+sigma 0.05: 4.05 dB
+sigma 0.1: 1.11 dB
+100 shots: 3.16 dB (exact 3.29)
+1000 shots: 3.27 dB (exact 3.29)
+10000 shots: 3.29 dB (exact 3.29)
+sigma 0.0: 4.22 dB
+sigma 0.01: 4.10 dB
+sigma 0.05: 2.08 dB
+sigma 0.1: 7.50 dB
+100 shots: 4.05 dB (exact 4.22)
+1000 shots: 4.19 dB (exact 4.22)
+10000 shots: 4.21 dB (exact 4.22)
+sigma 0.0: 4.21 dB
+sigma 0.01: 4.09 dB
+sigma 0.05: 2.08 dB
+sigma 0.1: 7.46 dB
+100 shots: 4.06 dB (exact 4.21)
+1000 shots: 4.19 dB (exact 4.21)
+10000 shots: 4.20 dB (exact 4.21)
+  epoch     0  loss 0.742967  lr 1.00e-03  (5s)
+  epoch     1  loss 0.716998  lr 1.00e-03  (5s)
+  epoch     2  loss 0.689128  lr 1.00e-03  (5s)
+spatial: 64px PSNR 1.35 dB (bicubic 11.03)
+shape 0 train: 2000 samples in 0.0s, inside fraction 0.452
+shape 0 fresh: 2000 samples in 0.0s, inside fraction 0.432
+shape 1 train: 2000 samples in 0.0s, inside fraction 0.427
+shape 1 fresh: 2000 samples in 0.0s, inside fraction 0.464
+shape 2 train: 2000 samples in 0.0s, inside fraction 0.449
+shape 2 fresh: 2000 samples in 0.0s, inside fraction 0.453
+saved [research workspace]/work/quantAI-camd-paper-benchmark-20261202/experiments/qvf_paper_benchmark/results/smoke/sdf/samples.npz
+  epoch     0 loss 0.091130 (5s)
+  epoch     1 loss 0.091129 (5s)
+qvf_sdf: MAE 655.086e-3 (train samples), 654.278e-3 (fresh samples)
+alpha 0.0: hidden-half MAE 653.756e-3
+alpha 0.005: hidden-half MAE 653.718e-3
+alpha 0.01: hidden-half MAE 653.717e-3
+alpha 0.02: hidden-half MAE 653.719e-3
+alpha 0.03: hidden-half MAE 653.733e-3
+alpha 0.0: no mesh (install scikit-image or no surface)
+alpha 0.2: no mesh (install scikit-image or no surface)
+alpha 0.4: no mesh (install scikit-image or no surface)
+alpha 0.6: no mesh (install scikit-image or no surface)
+alpha 0.8: no mesh (install scikit-image or no surface)
+alpha 1.0: no mesh (install scikit-image or no surface)
+  epoch     0 loss 0.047944 (5s)
+  epoch     1 loss 0.035029 (5s)
+mlp_sdf: MAE 58.884e-3 (train samples), 59.290e-3 (fresh samples)
+alpha 0.0: hidden-half MAE 59.554e-3
+alpha 0.005: hidden-half MAE 59.619e-3
+alpha 0.01: hidden-half MAE 59.551e-3
+alpha 0.02: hidden-half MAE 59.620e-3
+alpha 0.03: hidden-half MAE 59.676e-3
+alpha 0.0: no mesh (install scikit-image or no surface)
+alpha 0.2: no mesh (install scikit-image or no surface)
+alpha 0.4: no mesh (install scikit-image or no surface)
+alpha 0.6: no mesh (install scikit-image or no surface)
+alpha 0.8: no mesh (install scikit-image or no surface)
+alpha 1.0: no mesh (install scikit-image or no surface)
+  epoch     0 loss 0.109014 (6s)
+  epoch     1 loss 0.109004 (6s)
+spatial_sdf: MAE 892.708e-3 (train samples), 893.334e-3 (fresh samples)
+alpha 0.0: hidden-half MAE 894.593e-3
+alpha 0.005: hidden-half MAE 894.594e-3
+alpha 0.01: hidden-half MAE 894.593e-3
+alpha 0.02: hidden-half MAE 894.594e-3
+alpha 0.03: hidden-half MAE 894.594e-3
+alpha 0.0: no mesh (install scikit-image or no surface)
+alpha 0.2: no mesh (install scikit-image or no surface)
+alpha 0.4: no mesh (install scikit-image or no surface)
+alpha 0.6: no mesh (install scikit-image or no surface)
+alpha 0.8: no mesh (install scikit-image or no surface)
+alpha 1.0: no mesh (install scikit-image or no surface)
+SMOKE RUN COMPLETE

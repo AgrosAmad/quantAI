@@ -1,0 +1,9 @@
+point-triangle distance vs brute force (301^2 samples)         max |d| error 2.0e-05        OK
+fast distance never exceeds sampled distance                                                OK
+signed distance on a cube vs analytic SDF                      max error 0.0e+00            OK
+inside points negative, outside positive                                                    OK
+winding number at cube centre                                  w = 1.000000                 OK
+OBJ load + unit-sphere normalisation                                                        OK
+query points: 1000 samples inside [-1.2, 1.2]^3                                             OK
+
+ALL GEOMETRY CHECKS PASSED

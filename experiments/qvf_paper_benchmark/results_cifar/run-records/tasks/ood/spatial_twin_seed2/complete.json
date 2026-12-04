@@ -1,0 +1,37 @@
+{
+  "artifacts_sha256": {
+    "ood/spatial_twin_seed2.json": "e7721c4afd4ab1401c4287e950d1fc4f7e13a036cb3cd09ffe990b6a6882a9c0"
+  },
+  "attempt": "[research workspace]/work/quantAI-camd-paper-runtime-20261202/state/tasks/ood/spatial_twin_seed2/attempt-20261203T100013-423656b644",
+  "command": [
+    "[research workspace]/work/quantAI-camd-runtime-20261202/.venv-[execution detail omitted]-localized/bin/python",
+    "-u",
+    "-m",
+    "experiments.qvf_paper_benchmark.image_study",
+    "ood",
+    "--model",
+    "spatial_twin",
+    "--seed",
+    "2"
+  ],
+  "commit": "74c53b1a341987e0b63d8ea00cb5733d72764ee3",
+  "elapsed_seconds": 81.70642659906298,
+  "exit_code": 0,
+  "finished_unix": 1796292095.174021,
+  "index": 23,
+  "runtime": {
+    "slurm_array_job_id": "587866",
+    "slurm_array_task_id": "32",
+    "slurm_job_id": "587906",
+    "versions": {
+      "numpy": "2.2.6",
+      "python": "3.10.12",
+      "torch": "2.7.1",
+      "torchvision": "0.22.1"
+    }
+  },
+  "stage": "ood",
+  "started_unix": 1796292013.467595,
+  "task": "ood/spatial_twin_seed2",
+  "train_seconds": null
+}

@@ -1,0 +1,13 @@
+attention5q {'shared_parameters': 43881, 'trainable_circuit_parameters': 45, 'code_values_per_image': 336}
+  epoch     0  loss 0.404859  lr 1.00e-03  (1s)
+  epoch   500  loss 0.002799  lr 1.00e-03  (47s)
+  epoch  1000  loss 0.001653  lr 1.00e-03  (93s)
+  epoch  1500  loss 0.001272  lr 6.56e-04  (138s)
+  epoch  2000  loss 0.001095  lr 4.78e-04  (183s)
+  epoch  2500  loss 0.001007  lr 3.14e-04  (231s)
+  epoch  3000  loss 0.000947  lr 2.82e-04  (276s)
+  epoch  3500  loss 0.000867  lr 2.06e-04  (321s)
+  epoch  4000  loss 0.001007  lr 1.50e-04  (366s)
+  epoch  4500  loss 0.000797  lr 1.09e-04  (412s)
+  epoch  4999  loss 0.000775  lr 9.85e-05  (459s)
+attention5q seed 0: PSNR 32.72 dB

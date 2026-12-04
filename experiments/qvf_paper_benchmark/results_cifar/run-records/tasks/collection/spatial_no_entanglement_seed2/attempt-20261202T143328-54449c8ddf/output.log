@@ -1,0 +1,13 @@
+spatial_no_entanglement {'shared_parameters': 39032, 'trainable_circuit_parameters': 55, 'code_values_per_image': 336}
+  epoch     0  loss 0.624029  lr 1.00e-03  (1s)
+  epoch   500  loss 0.005350  lr 1.00e-03  (95s)
+  epoch  1000  loss 0.004206  lr 1.00e-03  (186s)
+  epoch  1500  loss 0.002700  lr 6.56e-04  (277s)
+  epoch  2000  loss 0.002300  lr 5.31e-04  (370s)
+  epoch  2500  loss 0.002071  lr 3.87e-04  (462s)
+  epoch  3000  loss 0.001921  lr 2.82e-04  (553s)
+  epoch  3500  loss 0.001806  lr 2.06e-04  (645s)
+  epoch  4000  loss 0.001719  lr 1.67e-04  (737s)
+  epoch  4500  loss 0.001664  lr 1.35e-04  (829s)
+  epoch  4999  loss 0.001679  lr 1.22e-04  (920s)
+spatial_no_entanglement seed 2: PSNR 28.34 dB

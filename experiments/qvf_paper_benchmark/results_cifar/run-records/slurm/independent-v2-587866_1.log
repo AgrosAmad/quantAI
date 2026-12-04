@@ -1,0 +1,9 @@
+INDEPENDENT SCHEDULING 1 ood 11 ood/superposition_seed1
+RUN ood/superposition_seed1
+dog: hidden-pixel PSNR 20.71
+cat: hidden-pixel PSNR 20.80
+horse: hidden-pixel PSNR 19.92
+deer: hidden-pixel PSNR 21.48
+automobile: hidden-pixel PSNR 19.00
+ship: hidden-pixel PSNR 20.75
+TASK COMPLETE ood/superposition_seed1 elapsed=28747.85s train_seconds=None
