@@ -1,6 +1,13 @@
 Student results review and Z9/Z10 artifact handoff
 4 December 2026
 
+SETUP UPDATE, 2026-12-04
+STUDENT_START_HERE.txt now provides a branch-based setup command and launcher.
+Use that launcher for fresh Z9/Z10 runs instead of the earlier manual recipe
+below. It handles portable paths and makes the Z10 final verifier use the new
+Z9 parent. The recorded scientific results and original artifact paths below
+remain unchanged. Setup itself does not start training.
+
 Reviewed student branch: eldana/z9-quantum-check
 Reviewed commit: e423eedccaeca0ce458ca4ff9d247713de16653d
 Workstation: mbzx, with two NVIDIA RTX 4090 GPUs.
@@ -188,7 +195,7 @@ disk checkpoints. Z10 has no completed full training runs. Old worker PIDs
 are historical. The original queue scripts are fresh-only and are not a
 checkpoint-recovery command for the paused Z9 directory.
 
-Fresh rerun recipe, after explicit authorization to train
+Earlier manual recipe (superseded by STUDENT_START_HERE.txt)
 
 The following recreates all 18 Z9 runs and all six Z10 runs in NEW folders.
 It does not recover the two interrupted runs or reuse the two completed Z9

@@ -21,3 +21,6 @@ experiments/**/.cache/
 *.npz
 .env
 .env.*
+
+# Student setup: restored datasets, relocated records, and fresh Z9/Z10 runs.
+.student_z/

@@ -1,0 +1,130 @@
+Z9 / Z10 student setup from branch ale
+Updated 2026-12-04
+
+Start here instead of reconstructing the old /home/agroz directory layout.
+The branch includes the exact saved Z6/Z7/Z8 records needed by the new studies,
+the dataset manifests, a setup command, and the fresh-run launcher.
+
+On the 4090 workstation (mbzx), in your own checkout:
+
+  git fetch origin
+  git switch ale
+  git pull --ff-only origin ale
+  conda activate quantai
+  python scripts/student_z.py setup
+
+If this is a new clone, use:
+
+  git clone --branch ale git@github.com:AgrosAmad/quantAI.git quantAI-ale
+  cd quantAI-ale
+  conda activate quantai
+  python scripts/student_z.py setup
+
+Use a separate checkout for this rather than mixing ale into an uncommitted
+student working tree. No merge with eldana/z9-quantum-check is required.
+If conda activation is unavailable on mbzx, use
+/home/agroz/anaconda3/envs/quantai/bin/python in place of python.
+
+WHAT SETUP DOES
+
+1. Extracts and SHA256-checks 197 original JSON files from the 2.75 MB support
+   archive committed on this branch. These cover all 84 Z8 comparison entries,
+   including their reused Z6/Z7 runs, frozen protocols, source hashes, metric
+   summaries, and completed verification/quantum audit records.
+
+2. Reuses the exact prepared datasets already on mbzx, with hash checks.
+   In a checkout on another machine, if those paths are absent, it downloads
+   official CIFAR-10 and the pinned Stanford Dogs mirror, restores the SAME
+   selected images in the SAME order, and verifies every array SHA256 against
+   the frozen protocols. It does not select a new random subset.
+
+3. Makes separate copies of the parent records with paths adapted to this
+   checkout. The originals remain byte-for-byte intact. relocation.json records
+   old and new hashes; the imported audits are historical, not newly replayed.
+
+4. Prepares 18 fresh Z9 runs and six fresh Z10 runs, with Z10 depending on the
+   new Z9 folder. Both panels retain 4,744 training images, 50,000 updates,
+   seeds 0/1/2, the original masks, losses, and new-image fitting protocol.
+
+Setup is CPU-only and DOES NOT start training. It ends with READY if all checks
+pass. Repeating setup rechecks the files and preserves existing runs.
+
+Everything created goes under .student_z/ (ignored by Git):
+
+  original_records/  Exact original JSON records, including original paths.
+  parents/           Portable copies of the completed Z6/Z7/Z8 records.
+  data/              Verified prepared datasets or links to the local originals.
+  runs/z9/           Fresh Z9 protocols and, once explicitly run, outputs.
+  runs/z10/          Fresh Z10 protocols and outputs; depends on runs/z9.
+  relocation.json   Provenance of path-only relocation and protocol hash updates.
+
+The old paused November Z9/Z10 directories are preserved. This is a fresh-run
+workflow, not recovery of interrupted checkpoints or reuse of two completed Z9
+runs. Historical Z9/Z10 status in the other reports is still historical.
+
+RUN COMMANDS, WHEN THE GPU IS AVAILABLE AND TRAINING IS TO BE RESUMED
+
+Recheck preparation:
+
+  python scripts/student_z.py check
+
+Launch the 18 Z9 runs in a persistent terminal session:
+
+  python scripts/student_z.py run z9 --workers 2
+
+After Z9 has finished its training, verification, and audits:
+
+  python scripts/student_z.py run z10 --workers 2
+
+These use physical GPU 0 only. GPU 1 remains reserved. One worker is also
+supported. Never launch both in separate terminals before Z9 completes.
+Read .student_z/runs/z9/queue_status.json and then the Z10 counterpart for state.
+Each study produces comparison.json, comparison.csv, REPORT.md and both plots.
+The launcher routes verification to the parent recorded in the fresh protocol;
+do not substitute the old direct *_run commands from earlier notes.
+
+The queues are fresh-only. If interrupted, preserve their results and diagnose
+the failure before choosing another workspace or implementing verified recovery.
+They do not automatically resume optimizer state.
+
+OTHER MACHINES / STORAGE
+
+Use the existing pinned training environment: Python 3.10, Torch 2.1.2+cu121,
+torchvision 0.16.2+cu121, NumPy 1.26.3, Pillow 10.2.0, PennyLane 0.34.0.
+The script checks core package versions and does not upgrade that environment.
+This branch does not install CUDA or provision a complete training environment.
+
+Restoring data remotely downloads about 947 MB of source archives. The prepared
+arrays occupy about 1.02 GB. Allow at least 3 GB for setup plus dependencies;
+training checkpoints and renders need substantially more storage. If needed,
+setup creates an isolated .student_z/data_env with NumPy 1.26.3, Pillow 10.2.0
+and PyArrow 19.0.0 for data extraction; this leaves the training env unchanged.
+The first remote setup therefore needs network access and Python venv/pip.
+
+Use an alternate source checkout containing the prepared data, without network:
+
+  python scripts/student_z.py setup --local-repo /path/to/original/quantAI --offline
+
+Use another output disk by supplying the SAME --workspace to every command:
+
+  python scripts/student_z.py setup --workspace /scratch/quantai-z
+  python scripts/student_z.py check --workspace /scratch/quantai-z
+  python scripts/student_z.py run z9 --workspace /scratch/quantai-z
+  python scripts/student_z.py run z10 --workspace /scratch/quantai-z
+
+WHAT IS AND IS NOT INCLUDED
+
+The branch is sufficient to prepare and run fresh Z9/Z10 comparisons, subject
+to the pinned environment and data-source access above. The roughly 122 GiB of
+old checkpoints/reconstruction arrays remain on mbzx. They are NOT required by
+these fresh queues: old comparisons use saved metrics and completed audit
+records, while each new run performs its own checkpoint verification and audit.
+To independently rerender or rerun audits on an OLD Z6/Z7/Z8 model, obtain its
+original checkpoint/evaluation arrays from the paths in
+student_results_review_20261204.txt. The support bundle is not a full backup.
+
+Leonard/Eldana's new Pilot v2 and paper-benchmark results remain on
+eldana/z9-quantum-check. This setup supplies their missing Z-series dependencies;
+it does not merge their branch or replace their ZIP. Our interpretation and
+next scientific priorities are in student_results_review_20261204.txt and
+instructions_for_your_great_student_.txt.

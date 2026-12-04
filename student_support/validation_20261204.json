@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-04",
+  "unit_tests_passed": 5,
+  "clean_checkout_preparation_passed": true,
+  "data_restoration": "Rebuilt both datasets from SHA256-verified locally cached original source archives in an isolated data environment; no prepared arrays reused in this test. Public download endpoints each returned HTTP 200 to HEAD checks.",
+  "restored_data_sha256": {
+    "data/cifar_dogs_z8/prepared_32": {
+      "development.npy": "aba61a0ce282c64087afbf25c9a5c9120858d606e3912f19448230c7bdec9e8d",
+      "manifest.json": "0ed38b78b187f0ebc73b496efbf04bb833461a465aae028e59f79fda16f67dd3",
+      "test.npy": "c8522cde41932d36a06643ed16c74136b5f74bd6a2ee404c587ef5f53abaab4c",
+      "train.npy": "fce1cf79f588538bf4a452a7d2976f22525339aecf6fa017cdf06adc60aa1e06"
+    },
+    "data/stanford_dogs_maurice/prepared_256": {
+      "development.npy": "32791ab9c0d5de4b1d123b41978996efb5dd21f454e0de2689b7d8e3762bb6f0",
+      "manifest.json": "cd06d5ecf9d88372440a5b0eb69d3fa755a2210eb12ba254affe0191f4fed27a",
+      "test.npy": "7be92f5fa4d5b79e9b0aba727b4d2bdb21d0653eb5f5a685be835551c5fa94b7",
+      "train.npy": "50f93ea5e4b1a695b861db015c086d2d43b98f082ab854f742967da911dcdb3b"
+    }
+  },
+  "local_reuse_setup_passed": true,
+  "repeated_setup_preserves_protocol_hashes": true,
+  "partial_reports": {
+    "z9": {
+      "parent_results": 84,
+      "matching_original_per_seed_metrics": true,
+      "new_runs_pending": true
+    },
+    "z10": {
+      "parent_results": 84,
+      "matching_original_per_seed_metrics": true,
+      "new_runs_pending": true
+    }
+  },
+  "prepared_fresh_runs": {
+    "z9": 18,
+    "z10": 6
+  },
+  "training_launched": false,
+  "gpu_used_by_setup": false,
+  "old_checkpoint_audits_replayed": false,
+  "scope": "Setup and routing verification only. No new model-quality or training result."
+}

@@ -1,6 +1,12 @@
 Instructions for your great student: the QVF research roadmap
 Updated: 27 November 2026
 
+STUDENT SETUP UPDATE, 2026-12-04
+For the missing Z6/Z7/Z8 dependencies and exact fresh Z9/Z10 commands, open
+STUDENT_START_HERE.txt on branch ale. Its setup command supplies the saved
+parent records, restores/verifies the datasets, and prepares fresh protocols.
+Setup does not start training. The older paths and commands below are historical.
+
 4 December 2026 update: Pilot v2 is now complete, and the CIFAR paper-benchmark
 workload has completed execution records. Read student_results_review_20261204.txt
 for the reviewed findings, missing GitHub result artifacts, verified local data
