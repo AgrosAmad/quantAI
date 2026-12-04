@@ -2,6 +2,9 @@ Instructions for your great student: the QVF research roadmap
 Updated: 27 November 2026
 
 STUDENT SETUP UPDATE, 2026-12-04
+The students run on their OWN machine: no access to the author's workstation
+is assumed. STUDENT_START_HERE.txt includes environment installation and public
+dataset downloads, as well as the records bundled on this branch.
 For the missing Z6/Z7/Z8 dependencies and exact fresh Z9/Z10 commands, open
 STUDENT_START_HERE.txt on branch ale. Its setup command supplies the saved
 parent records, restores/verifies the datasets, and prepares fresh protocols.

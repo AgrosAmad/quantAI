@@ -94,13 +94,15 @@ def check_sources(original):
 
 def check_environment():
     required = {'torch': '2.1.2', 'torchvision': '0.16.2', 'numpy': '1.26.3',
-                'Pillow': '10.2.0', 'PennyLane': '0.34.0'}
+                'Pillow': '10.2.0', 'PennyLane': '0.34.0', 'PennyLane-Lightning': '0.34.0',
+                'autoray': '0.6.7', 'autograd': '1.6.2', 'scipy': '1.11.4',
+                'matplotlib': '3.8.2'}
     for name, version in required.items():
         try:
             actual = importlib.metadata.version(name).split('+')[0]
         except importlib.metadata.PackageNotFoundError:
             actual = 'missing'
-        require(actual == version, f'{name}: expected {version}, found {actual}. Activate the quantai environment; see STUDENT_START_HERE.txt.')
+        require(actual == version, f'{name}: expected {version}, found {actual}. Create/activate quantai-z-student using student_support/environment.yml; see STUDENT_START_HERE.txt.')
 
 
 def dataset_manifests(original):
@@ -130,22 +132,22 @@ def data_python(workspace, offline):
     return helper
 
 
-def restore_data(workspace, original, index, local_repo, offline):
-    local = local_repo if local_repo is not None else Path(index['original_repo'])
+def restore_data(workspace, original, local_repo, offline):
     for manifest in dataset_manifests(original):
         rel = manifest.parent.relative_to(original)
         destination = workspace / 'data' / manifest.parent.relative_to(original / Z / 'data')
         if destination.exists():
             check_dataset(destination, manifest)
             continue
-        source = local / rel
-        if source.is_dir():
+        # Remote-first: never probe the author's machine paths automatically.
+        source = local_repo / rel if local_repo is not None else None
+        if source is not None and source.is_dir():
             check_dataset(source, manifest)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.symlink_to(source.resolve(), target_is_directory=True)
             print(f'Using verified local dataset: {source}', flush=True)
             continue
-        require(not offline, f'Dataset unavailable offline: {source}')
+        require(not offline, f'Dataset missing: {destination}. Allow downloads or explicitly supply --local-repo.')
         helper = data_python(workspace, offline)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=destination.parent, prefix='restore-') as temporary:
@@ -230,7 +232,8 @@ def freeze_launcher(root):
     for panel in read(root / 'manifest.json')['panels']:
         folder = root / panel
         manifest = read(folder / 'source_manifest.json')
-        for rel in ('scripts/student_z.py', 'scripts/student_z_data.py', 'student_support/bundle.json'):
+        for rel in ('scripts/student_z.py', 'scripts/student_z_data.py',
+                    'student_support/bundle.json', 'student_support/environment.yml'):
             source = REPO / rel
             manifest[rel] = digest(source)
             target = folder / 'source_snapshot' / rel
@@ -336,7 +339,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     setup = sub.add_parser('setup', help='Restore dependencies and prepare protocols; no training')
-    setup.add_argument('--local-repo', type=Path, help='Reuse exact prepared datasets from this checkout')
+    setup.add_argument('--local-repo', type=Path, help='Optional: reuse datasets from a checkout you can access; default downloads public sources')
     setup.add_argument('--offline', action='store_true')
     check = sub.add_parser('check', help='Check hashes, completed parents, and fresh protocol links')
     run = sub.add_parser('run', help='Explicitly launch a fresh study on GPU 0')
@@ -366,7 +369,7 @@ def main():
         workspace.mkdir(parents=True, exist_ok=True)
         index, original = unpack(workspace)
         check_sources(original)
-        restore_data(workspace, original, index, args.local_repo, args.offline)
+        restore_data(workspace, original, args.local_repo, args.offline)
         parent = materialize_parents(workspace, original, index)
         check_parents(parent)
         prepare(workspace, parent)

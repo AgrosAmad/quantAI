@@ -1,130 +1,128 @@
-Z9 / Z10 student setup from branch ale
-Updated 2026-12-04
+Z9 / Z10 setup ON YOUR OWN MACHINE from branch ale
+Updated 2026-12-04: no access to the author's workstation is required.
 
-Start here instead of reconstructing the old /home/agroz directory layout.
-The branch includes the exact saved Z6/Z7/Z8 records needed by the new studies,
-the dataset manifests, a setup command, and the fresh-run launcher.
+Use a Linux x86_64 machine with Git, Conda (or Miniforge), and internet access.
+The new environment is created locally on YOUR machine. Preparation uses the
+CPU; running the actual experiments requires your own NVIDIA GPU and driver
+compatible with the pinned CUDA 12.1 PyTorch build.
 
-On the 4090 workstation (mbzx), in your own checkout:
+START FROM A NEW CHECKOUT
 
-  git fetch origin
-  git switch ale
-  git pull --ff-only origin ale
-  conda activate quantai
-  python scripts/student_z.py setup
-
-If this is a new clone, use:
-
-  git clone --branch ale git@github.com:AgrosAmad/quantAI.git quantAI-ale
+  git clone --branch ale https://github.com/AgrosAmad/quantAI.git quantAI-ale
   cd quantAI-ale
-  conda activate quantai
+  conda env create -f student_support/environment.yml
+  conda activate quantai-z-student
   python scripts/student_z.py setup
 
-Use a separate checkout for this rather than mixing ale into an uncommitted
-student working tree. No merge with eldana/z9-quantum-check is required.
-If conda activation is unavailable on mbzx, use
-/home/agroz/anaconda3/envs/quantai/bin/python in place of python.
+The repository is public; the HTTPS clone needs no access to another machine
+and no GitHub SSH key. The environment recipe installs Python 3.10, the pinned
+Torch/PennyLane scientific stack and the data reader. It does not assume an
+existing environment called quantai. If Conda is unavailable, install it using
+your institution's normal method first.
 
-WHAT SETUP DOES
+If you already have a clean ale checkout, fetch/pull ale there and start with
+the environment creation command. Keep this checkout separate from uncommitted
+work on eldana/z9-quantum-check. No merge with that branch is required.
 
-1. Extracts and SHA256-checks 197 original JSON files from the 2.75 MB support
-   archive committed on this branch. These cover all 84 Z8 comparison entries,
-   including their reused Z6/Z7 runs, frozen protocols, source hashes, metric
-   summaries, and completed verification/quantum audit records.
+WHAT ARRIVES THROUGH THE BRANCH AND PUBLIC DOWNLOADS
 
-2. Reuses the exact prepared datasets already on mbzx, with hash checks.
-   In a checkout on another machine, if those paths are absent, it downloads
-   official CIFAR-10 and the pinned Stanford Dogs mirror, restores the SAME
-   selected images in the SAME order, and verifies every array SHA256 against
-   the frozen protocols. It does not select a new random subset.
+1. The branch contains a 2.75 MB support archive with 197 exact original JSON
+   files. These cover all 84 Z8 comparison entries, including reused Z6/Z7
+   runs, frozen protocols, source hashes, metric summaries, dataset membership,
+   and completed verification/quantum audit records.
 
-3. Makes separate copies of the parent records with paths adapted to this
-   checkout. The originals remain byte-for-byte intact. relocation.json records
-   old and new hashes; the imported audits are historical, not newly replayed.
+2. Setup downloads official CIFAR-10 and the pinned public Stanford Dogs mirror
+   directly to YOUR machine. It restores exactly the selected images in the
+   original order and verifies every prepared-array SHA256. Stanford Dogs also
+   checks each selected JPEG and processed RGB checksum. No new split is sampled.
+   The default command never looks for the author's local datasets.
 
-4. Prepares 18 fresh Z9 runs and six fresh Z10 runs, with Z10 depending on the
-   new Z9 folder. Both panels retain 4,744 training images, 50,000 updates,
-   seeds 0/1/2, the original masks, losses, and new-image fitting protocol.
+3. Setup creates portable copies of the parent records with paths pointing into
+   YOUR checkout/workspace. Original records remain byte-for-byte intact in a
+   separate directory; relocation.json records their original and updated hashes.
+   Imported audit outcomes remain historical, not freshly replayed audits.
 
-Setup is CPU-only and DOES NOT start training. It ends with READY if all checks
-pass. Repeating setup rechecks the files and preserves existing runs.
+4. Setup prepares 18 fresh Z9 runs and six fresh Z10 runs. Z10 points to YOUR
+   fresh Z9 directory. Both panels retain 4,744 training images, 50,000 updates,
+   seeds 0/1/2, and the original masks, losses and new-image fitting procedure.
 
-Everything created goes under .student_z/ (ignored by Git):
+Preparation is CPU-only and DOES NOT start training. It ends with READY when
+the files and protocols pass the checks. No SSH, mount, symlink or copy from
+the author's workstation is needed.
 
-  original_records/  Exact original JSON records, including original paths.
+Output goes under .student_z/ in YOUR checkout (ignored by Git):
+
+  original_records/  Exact archived JSON records; old paths are provenance only.
   parents/           Portable copies of the completed Z6/Z7/Z8 records.
-  data/              Verified prepared datasets or links to the local originals.
-  runs/z9/           Fresh Z9 protocols and, once explicitly run, outputs.
-  runs/z10/          Fresh Z10 protocols and outputs; depends on runs/z9.
-  relocation.json   Provenance of path-only relocation and protocol hash updates.
+  downloads/         Source archives downloaded from the public dataset hosts.
+  data/              Exact prepared arrays reconstructed locally.
+  runs/z9/           Fresh Z9 protocols and later outputs.
+  runs/z10/          Fresh Z10 protocols and later outputs, depending on runs/z9.
+  relocation.json   Record of filesystem-path and dependent hash changes.
 
-The old paused November Z9/Z10 directories are preserved. This is a fresh-run
-workflow, not recovery of interrupted checkpoints or reuse of two completed Z9
-runs. Historical Z9/Z10 status in the other reports is still historical.
-
-RUN COMMANDS, WHEN THE GPU IS AVAILABLE AND TRAINING IS TO BE RESUMED
+TRAIN ON YOUR GPU WHEN READY
 
 Recheck preparation:
 
   python scripts/student_z.py check
 
-Launch the 18 Z9 runs in a persistent terminal session:
+Launch Z9 in a persistent terminal session:
 
   python scripts/student_z.py run z9 --workers 2
 
-After Z9 has finished its training, verification, and audits:
+After Z9 has completed training, verification and quantum audits:
 
   python scripts/student_z.py run z10 --workers 2
 
-These use physical GPU 0 only. GPU 1 remains reserved. One worker is also
-supported. Never launch both in separate terminals before Z9 completes.
-Read .student_z/runs/z9/queue_status.json and then the Z10 counterpart for state.
-Each study produces comparison.json, comparison.csv, REPORT.md and both plots.
-The launcher routes verification to the parent recorded in the fresh protocol;
-do not substitute the old direct *_run commands from earlier notes.
+The inherited queues use GPU 0 on the machine where they run. One worker is
+also supported. Run these only where that GPU belongs to your allocation;
+they do not dispatch anything to the author's workstation. Finish Z9 before
+starting Z10. Read each study's queue_status.json for state. Outputs include
+comparison.json, comparison.csv, REPORT.md and both comparison plots.
 
-The queues are fresh-only. If interrupted, preserve their results and diagnose
-the failure before choosing another workspace or implementing verified recovery.
-They do not automatically resume optimizer state.
+Use this launcher rather than the old direct *_run commands. It makes the Z10
+verifier follow the fresh Z9 parent instead of the historical November folder.
+These are fresh runs, not recovery of interrupted November checkpoints. The
+queues refuse to overwrite an existing attempt and do not resume optimizer
+state automatically.
 
-OTHER MACHINES / STORAGE
+STORAGE AND REPEAT SETUP
 
-Use the existing pinned training environment: Python 3.10, Torch 2.1.2+cu121,
-torchvision 0.16.2+cu121, NumPy 1.26.3, Pillow 10.2.0, PennyLane 0.34.0.
-The script checks core package versions and does not upgrade that environment.
-This branch does not install CUDA or provision a complete training environment.
+Data downloads total about 947 MB and prepared arrays about 1.02 GB. The CUDA
+Python environment needs several additional GB. Allow at least 15 GB for setup,
+downloads and package caches; experiment checkpoints/renders need substantially
+more. The environment file pins the scientific packages and uses the official
+PyTorch CUDA 12.1 wheel index. Installation reference:
+https://pytorch.org/get-started/previous-versions/#v212
 
-Restoring data remotely downloads about 947 MB of source archives. The prepared
-arrays occupy about 1.02 GB. Allow at least 3 GB for setup plus dependencies;
-training checkpoints and renders need substantially more storage. If needed,
-setup creates an isolated .student_z/data_env with NumPy 1.26.3, Pillow 10.2.0
-and PyArrow 19.0.0 for data extraction; this leaves the training env unchanged.
-The first remote setup therefore needs network access and Python venv/pip.
+Repeating setup rechecks already downloaded/restored files. It does not download
+them again or overwrite existing protocols. A source-hash failure after updating
+the branch requires a new workspace; do not weaken the frozen-source checks.
 
-Use an alternate source checkout containing the prepared data, without network:
-
-  python scripts/student_z.py setup --local-repo /path/to/original/quantAI --offline
-
-Use another output disk by supplying the SAME --workspace to every command:
+For another output disk, use the SAME --workspace with every command:
 
   python scripts/student_z.py setup --workspace /scratch/quantai-z
   python scripts/student_z.py check --workspace /scratch/quantai-z
   python scripts/student_z.py run z9 --workspace /scratch/quantai-z
   python scripts/student_z.py run z10 --workspace /scratch/quantai-z
 
-WHAT IS AND IS NOT INCLUDED
+Optional only: if YOU already have a checkout containing the exact prepared
+datasets, --local-repo /path/to/that/checkout --offline reuses them. This is
+not required by the normal setup and does not imply access to the author's files.
 
-The branch is sufficient to prepare and run fresh Z9/Z10 comparisons, subject
-to the pinned environment and data-source access above. The roughly 122 GiB of
-old checkpoints/reconstruction arrays remain on mbzx. They are NOT required by
-these fresh queues: old comparisons use saved metrics and completed audit
-records, while each new run performs its own checkpoint verification and audit.
-To independently rerender or rerun audits on an OLD Z6/Z7/Z8 model, obtain its
-original checkpoint/evaluation arrays from the paths in
-student_results_review_20261204.txt. The support bundle is not a full backup.
+SCOPE OF THE SHARED RECORDS
 
-Leonard/Eldana's new Pilot v2 and paper-benchmark results remain on
-eldana/z9-quantum-check. This setup supplies their missing Z-series dependencies;
-it does not merge their branch or replace their ZIP. Our interpretation and
-next scientific priorities are in student_results_review_20261204.txt and
-instructions_for_your_great_student_.txt.
+The branch and downloads provide everything needed for fresh Z9/Z10 comparisons
+once your environment is installed. Old comparison rows use saved metrics and
+completed audit records; every NEW run performs its own checkpoint verification
+and quantum audit.
+
+The historical trained weights and reconstruction arrays are not distributed in
+this bundle. Replaying an OLD model's inference/audit would require a separate
+checkpoint release; the old workstation paths in provenance are not download
+links. Those files are not inputs to the fresh Z9/Z10 queues provided here.
+
+Leonard/Eldana's Pilot v2 and paper-benchmark results remain on the separate
+eldana/z9-quantum-check branch. This setup supplies the missing Z-series
+dependencies. Research interpretation and priorities are in
+student_results_review_20261204.txt and instructions_for_your_great_student_.txt.

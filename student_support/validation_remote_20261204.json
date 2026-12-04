@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "test": "Fresh public HTTPS clone with current setup changes; independently created Conda environment; empty initial dataset/download directories.",
+  "environment_recipe": "student_support/environment.yml",
+  "environment_sha256": "ded75d6b5f059d01cd58053fa366523d9908c83738d93dde5d0b1143926f35bd",
+  "setup_script_sha256": "f80d363746fb9e0a69bf685f91a7985dcaf17d2bd0e39868eb10548e0068bf42",
+  "python": "3.10.22",
+  "packages": {
+    "torch": "2.1.2+cu121",
+    "torchvision": "0.16.2+cu121",
+    "numpy": "1.26.3",
+    "Pillow": "10.2.0",
+    "PennyLane": "0.34.0",
+    "PennyLane-Lightning": "0.34.0",
+    "autoray": "0.6.7",
+    "autograd": "1.6.2",
+    "scipy": "1.11.4",
+    "matplotlib": "3.8.2",
+    "pyarrow": "19.0.0"
+  },
+  "pip_check_passed": true,
+  "all_pipeline_imports_passed": true,
+  "support_tests_passed": 6,
+  "z9_circuit_and_gradient_tests_passed": 3,
+  "z10_circuit_and_gradient_tests_passed": 3,
+  "original_workstation_project_reads_blocked_during_check_and_reports": true,
+  "data_source": "All three source archives downloaded from public URLs during this test; no local dataset, cached source archive, or dataset symlink used.",
+  "downloads": {
+    "cifar-10-python.tar.gz": {
+      "bytes": 170498071,
+      "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce"
+    },
+    "test.parquet": {
+      "bytes": 321347256,
+      "sha256": "a3f55298e59d6e87012e4183390373cd39266494f960ac24f9165344343298ee"
+    },
+    "train.parquet": {
+      "bytes": 455081658,
+      "sha256": "07a5729ae8cf8c21c1f18d8f93b05fc0c7d7e010300082ad028b1ea8b42ed3c1"
+    }
+  },
+  "all_prepared_array_hashes_match_frozen_protocols": true,
+  "prepared_fresh_runs": {
+    "z9": 18,
+    "z10": 6
+  },
+  "partial_reports": {
+    "z9": {
+      "original_measurements": 84,
+      "metrics_equal_original": true,
+      "new_runs_pending": true
+    },
+    "z10": {
+      "original_measurements": 84,
+      "metrics_equal_original": true,
+      "new_runs_pending": true
+    }
+  },
+  "training_launched": false,
+  "cuda_initialized": false,
+  "scope": "Installation, public data restoration, preparation, native circuit/gradient checks and historical result loading. No new training or model-quality result."
+}

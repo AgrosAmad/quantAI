@@ -2,6 +2,9 @@ Student results review and Z9/Z10 artifact handoff
 4 December 2026
 
 SETUP UPDATE, 2026-12-04
+The students do not have access to the original workstation. The current setup
+creates their environment and downloads the datasets on THEIR machine; all
+old local paths below are provenance, not instructions to access those files.
 STUDENT_START_HERE.txt now provides a branch-based setup command and launcher.
 Use that launcher for fresh Z9/Z10 runs instead of the earlier manual recipe
 below. It handles portable paths and makes the Z10 final verifier use the new

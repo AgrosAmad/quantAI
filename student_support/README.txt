@@ -2,6 +2,10 @@ Frozen Z6/Z7/Z8 support records
 
 Start with ../STUDENT_START_HERE.txt and ../scripts/student_z.py.
 
+environment.yml creates quantai-z-student on your own Linux machine. Setup
+downloads datasets from public sources by default and does not look up the
+author's workstation paths. No access to that workstation is required.
+
 frozen_records.tar.gz contains 197 exact JSON files from the original completed
 studies, including both prepared-data manifests. bundle.json lists every original
 relative path, byte size and SHA256, the archive checksum, the original repository
@@ -32,3 +36,8 @@ the Z10 verifier. They do not constitute new model-quality experiments.
 validation_20261204.json records the clean-checkout preparation, exact restoration
 of both datasets from cached source archives, local-data reuse, repeated setup,
 and agreement of both reports with all 84 original per-seed measurements.
+
+validation_remote_20261204.json records the follow-up using a newly installed
+environment and actual public dataset downloads with an empty initial cache.
+Its final checks and both report generators explicitly block reads of the
+author's original project directory. No training is started by these checks.

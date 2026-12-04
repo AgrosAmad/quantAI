@@ -1,0 +1,24 @@
+# Portable environment for a student's own Linux x86_64 machine.
+# Does not use, modify, or require the author's quantai environment.
+name: quantai-z-student
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip=24.0
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.1.2+cu121
+      - torchvision==0.16.2+cu121
+      - numpy==1.26.3
+      - Pillow==10.2.0
+      - scipy==1.11.4
+      - matplotlib==3.8.2
+      - PennyLane==0.34.0
+      - PennyLane-Lightning==0.34.0
+      - autoray==0.6.7
+      - autograd==1.6.2
+      - rustworkx==0.13.2
+      - PyYAML==6.0.1
+      - requests==2.34.2
+      - pyarrow==19.0.0

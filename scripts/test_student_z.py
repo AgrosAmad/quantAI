@@ -16,6 +16,28 @@ import student_z as support
 
 
 class StudentSetupTests(unittest.TestCase):
+    def test_default_setup_uses_downloads_without_local_repo_access(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            workspace = Path(temporary)
+            index, original = support.unpack(workspace)
+            original_is_dir = Path.is_dir
+            author_data = Path(index['original_repo']) / support.Z / 'data'
+            def no_author_data_probe(path):
+                if path == author_data or author_data in path.parents:
+                    raise AssertionError('Unexpected probe of the author data directory')
+                return original_is_dir(path)
+            # Only explicitly supplied --local-repo may probe a source directory.
+            with patch.object(Path, 'is_dir', no_author_data_probe), \
+                    patch.object(support, 'data_python', return_value=Path(sys.executable)), \
+                    patch.object(support, 'check_dataset') as checked, \
+                    patch.object(support.subprocess, 'run') as launched:
+                support.restore_data(workspace, original, local_repo=None, offline=False)
+            self.assertEqual(launched.call_count, 2)
+            self.assertEqual(checked.call_count, 2)
+            for call in launched.call_args_list:
+                self.assertIn(str(support.REPO / 'scripts/student_z_data.py'), call.args[0])
+                self.assertIn(str(workspace / 'downloads'), call.args[0])
+
     def test_archive_records_and_relocation_preserve_originals(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
