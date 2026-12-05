@@ -1,7 +1,11 @@
 Student results review and Z9/Z10 artifact handoff
 4 December 2026
 
-SETUP UPDATE, 2026-12-04
+SETUP UPDATE, 2026-12-05
+Keep the student branch as your working branch. The current online
+STUDENT_START_HERE.txt on ale shows how to fetch only the support files into
+your existing checkout; no branch switch, merge, or separate ale checkout is
+required. These instructions replace the earlier checkout-based quickstarts.
 The students do not have access to the original workstation. The current setup
 creates their environment and downloads the datasets on THEIR machine; all
 old local paths below are provenance, not instructions to access those files.

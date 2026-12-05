@@ -2,6 +2,11 @@ Frozen Z6/Z7/Z8 support records
 
 Start with ../STUDENT_START_HERE.txt and ../scripts/student_z.py.
 
+Student branch workflow (2026-12-05): keep your current branch. The instructions
+on ale show how to fetch only five support files into your existing checkout.
+Use --workspace experiments/qvf_project_z/results/student_z on the student
+branch so its existing ignore rules keep data and outputs out of Git.
+
 environment.yml creates quantai-z-student on your own Linux machine. Setup
 downloads datasets from public sources by default and does not look up the
 author's workstation paths. No access to that workstation is required.
@@ -41,3 +46,8 @@ validation_remote_20261204.json records the follow-up using a newly installed
 environment and actual public dataset downloads with an empty initial cache.
 Its final checks and both report generators explicitly block reads of the
 author's original project directory. No training is started by these checks.
+
+validation_student_branch_20261205.json verifies fetching only the five support
+files while remaining on eldana/z9-quantum-check. HEAD, tracked files and the
+index stay unchanged; setup and both reports use the student checkout. Data
+and outputs are ignored by that branch's existing rules.

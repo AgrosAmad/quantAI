@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-05",
+  "student_branch": "eldana/z9-quantum-check",
+  "student_head_before_and_after": "e423eedccaeca0ce458ca4ff9d247713de16653d",
+  "support_revision": "d2ed6394e052cbaf31916ac252655a6ded525a8c",
+  "copied_support_files": [
+    "scripts/student_z.py",
+    "scripts/student_z_data.py",
+    "student_support/bundle.json",
+    "student_support/environment.yml",
+    "student_support/frozen_records.tar.gz"
+  ],
+  "branch_and_head_unchanged": true,
+  "tracked_files_and_index_unchanged": true,
+  "experiment_modules_loaded_from_student_checkout": true,
+  "workspace_ignored_by_existing_student_gitignore": true,
+  "original_author_project_reads_blocked_during_checks_and_reports": true,
+  "original_results_in_each_report": 84,
+  "per_seed_metrics_unchanged": true,
+  "new_runs_prepared": {
+    "z9": 18,
+    "z10": 6
+  },
+  "training_launched": false,
+  "data_validation_scope": "This branch-integration check reused the exact arrays previously reconstructed from public downloads; all array hashes were rechecked. Remote install/download validation is recorded in validation_remote_20261204.json."
+}

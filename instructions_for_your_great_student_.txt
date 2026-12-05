@@ -1,7 +1,11 @@
 Instructions for your great student: the QVF research roadmap
 Updated: 27 November 2026
 
-STUDENT SETUP UPDATE, 2026-12-04
+STUDENT SETUP UPDATE, 2026-12-05
+Keep working on your STUDENT BRANCH. ale hosts the handoff instructions and
+shared support files; it is not the branch you need to work on. Follow the
+current STUDENT_START_HERE.txt online to fetch only five helper/support files
+into your existing student checkout, without switching branches or merging ale.
 The students run on their OWN machine: no access to the author's workstation
 is assumed. STUDENT_START_HERE.txt includes environment installation and public
 dataset downloads, as well as the records bundled on this branch.
